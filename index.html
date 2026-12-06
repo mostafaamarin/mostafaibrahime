@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mostafa Ibrahime — Brand Strategist</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Brand strategist who starts with the market, not the logo: research, positioning and one strong Big Idea, turned into identities that move markets.">
 <link rel="canonical" href="https://mostafaibrahime.com/">
 <meta property="og:type" content="website">
@@ -211,6 +215,7 @@ main { padding: 0 var(--gap); }
 .film__soon span { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; opacity: .8; }
 .film__frame.is-playing .film__play { display: none; }
 .film__frame--tall { aspect-ratio: 9 / 16; }
+.film__frame--loop { aspect-ratio: 3 / 4; background: #fff; }
 .row--video .row__text { align-self: center; }
 .row--video.is-right .film__frame { order: 1; }
 .row--video.is-right .row__text { order: 2; grid-column: span 2; padding-left: 4vw; }
@@ -240,6 +245,7 @@ main { padding: 0 var(--gap); }
 .row--full.is-natural .fig { aspect-ratio: auto; }
 .row--full.is-natural .fig img { height: auto; display: block; }
 .row--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.row--portrait .fig { aspect-ratio: 4 / 5; }
 .cap { grid-column: 1 / -1; color: var(--mute); font-size: 15px; margin-top: -8px; }
 .outro { color: var(--mute); font-size: 15px; max-width: 60ch; padding-bottom: 64px; }
 .next { position: relative; display: block; margin: 0 calc(var(--gap) * -1); aspect-ratio: 16 / 7; overflow: hidden; background: var(--ink); }
@@ -294,15 +300,354 @@ a, button { transition: color .2s ease, background-color .2s ease; }
   .next { aspect-ratio: 4 / 3; }
   .foot__base { flex-direction: column; gap: 8px; }
 }
+/* ===== Feedback round 1 ===== */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--signal); color: #fff; font-size: 17px; font-weight: 400; letter-spacing: -0.01em; transition: background-color .2s ease, color .2s ease; }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn--ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22); }
+.btn--ghost:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.intro { padding: 150px 0 40px; }
+.intro__sub { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: end; margin-top: 28px; }
+.intro__pos { grid-column: 1 / span 2; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 400; max-width: 34ch; }
+.intro__act { grid-column: 3; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.work__hint { display: flex; justify-content: space-between; color: var(--mute); font-size: 15px; padding: 8px 0 18px; border-top: 1px solid rgba(0,0,0,.12); }
+/* Header: readable once the page moves, and over case heroes */
+.hdr.is-solid { mix-blend-mode: normal; color: var(--ink); background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.hdr__cta { margin-left: 8px; padding: 6px 14px; border-radius: 999px; background: var(--signal); color: #fff !important; font-size: .78em; }
+.hdr.is-solid .hdr__cta, .hdr:not(.is-solid) .hdr__cta { mix-blend-mode: normal; }
+.hdr__cta:hover { background: var(--ink); }
+/* Footer as a closing banner */
+.foot__hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gap); align-items: end; margin-bottom: 96px; }
+.foot__photo { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; max-width: 340px; background: #ddd; }
+.foot__photo img { width: 100%; height: 100%; object-fit: cover; }
+.foot__hero .foot__big { margin-bottom: 28px; }
+.foot__hero .btn--ghost { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+/* Clear call to read each strategy */
+.mind__go { justify-self: end; white-space: nowrap; padding: 9px 16px; border-radius: 999px; color: var(--signal) !important; box-shadow: inset 0 0 0 1.5px var(--signal); font-weight: 400; transition: background-color .2s ease, color .2s ease; }
+.mind__item a:hover .mind__go { background: var(--signal); color: #fff !important; }
+/* The Big idea, framed */
+.story .is-idea { padding: 22px 24px 26px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--signal); background: rgba(20,92,209,.045); align-self: start; }
+/* Services: more ways to work together */
+.svc__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 96px; padding-top: 40px; border-top: 1px solid rgba(0,0,0,.12); }
+.svc__more .svc__item h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.svc__more .svc__list { columns: 1; }
+.svc__flow { margin-top: 96px; padding-top: 40px; border-top: 1px solid rgba(0,0,0,.12); }
+.svc__flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); counter-reset: f; }
+.svc__flow li { counter-increment: f; }
+.svc__flow li::before { content: '0' counter(f); display: block; color: var(--signal); font-size: 15px; margin-bottom: 10px; }
+.svc__flow h4 { font-size: 21px; font-weight: 400; letter-spacing: -0.02em; margin: 0 0 8px; }
+.svc__flow p { color: var(--mute); font-size: 16px; max-width: 34ch; }
+.svc__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 96px; padding: 36px 32px; border-radius: var(--radius); background: var(--wash); }
+.svc__end p { font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -0.025em; max-width: 26ch; }
+@media (max-width: 760px) {
+  .hdr { padding: 14px var(--gap); gap: 12px; }
+  .hdr nav { flex-wrap: nowrap; gap: 14px; font-size: 14px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .hdr nav::-webkit-scrollbar { display: none; }
+  .hdr__cta { display: none; }
+  .intro { padding: 96px 0 28px; }
+  .intro__sub { grid-template-columns: 1fr; margin-top: 18px; }
+  .intro__pos, .intro__act { grid-column: 1; justify-content: flex-start; }
+  .intro__pos { font-size: 19px; }
+  .btn { font-size: 15px; padding: 12px 18px; }
+  .fig--contain { aspect-ratio: auto !important; background: none; }
+  .fig--contain img { height: auto; max-height: 60vh; margin: 0 auto; }
+  .film__play { padding: 10px 16px 10px 10px; font-size: 14px; gap: 8px; }
+  .film__play svg { width: 26px; height: 26px; }
+  .next { aspect-ratio: 16 / 10; }
+  .about__lead { font-size: 19px; line-height: 1.38; }
+  .about { row-gap: 40px; }
+  .foot { padding-top: 64px; }
+  .foot__hero { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .foot__photo { max-width: 180px; }
+  .mind__go { justify-self: start; margin-top: 6px; }
+  .story .is-idea { padding: 18px; }
+  .svc__more, .svc__flow ol { grid-template-columns: 1fr; gap: 44px; }
+  .svc__more, .svc__flow, .svc__end { margin-top: 64px; }
+  .svc__end { padding: 26px 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Reel under THE BIG IDEAS */
+.reel { grid-column: 1 / -1; position: relative; display: block; margin-top: 28px; border-radius: var(--radius); overflow: hidden; background: var(--ink); aspect-ratio: 16 / 9; max-height: 86vh; width: 100%; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel__cap { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; color: #fff; font-size: 15px; line-height: 1.3; text-shadow: 0 1px 12px rgba(0,0,0,.35); pointer-events: none; }
+.reel__name { font-weight: 600; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.02em; }
+.reel__name span { font-weight: 400; opacity: .85; }
+.reel__num { font-variant-numeric: tabular-nums; opacity: .85; }
+.reel__bar { position: absolute; left: 24px; right: 24px; bottom: 12px; display: flex; gap: 6px; pointer-events: none; }
+.reel__bar i { flex: 1; height: 2px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; }
+.reel__bar i b { display: block; height: 100%; width: 0; background: #fff; }
+.reel__bar i.is-done b { width: 100%; }
+@media (max-width: 760px) {
+  .reel { margin-top: 18px; border-radius: 12px; }
+  .reel__cap { left: 14px; right: 14px; bottom: 16px; font-size: 13px; }
+  .reel__name { font-size: 16px; }
+  .reel__bar { left: 14px; right: 14px; bottom: 8px; gap: 4px; }
+}
+
+/* Opening hero (home only), above THE BIG IDEAS */
+.mh { position: relative; margin: 0 calc(var(--gap) * -1); width: calc(100% + var(--gap) * 2); height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; background: #5f5f5f; }
+.mh__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.mh__loc { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 28px; padding: 14px 14px 14px var(--gap); background: var(--ink); border-radius: 0 999px 999px 0; font-size: 19px; line-height: 1.2; }
+.mh__globe { width: 64px; height: 64px; border-radius: 50%; background: #9a9a98; display: grid; place-items: center; }
+.mh__globe svg { width: 34px; height: 34px; animation: mhSpin 14s linear infinite; }
+@keyframes mhSpin { to { transform: rotate(360deg); } }
+.mh__role { position: absolute; left: 68%; top: 34%; font-size: clamp(24px, 2.3vw, 38px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 400; }
+.mh__arrow { display: block; width: 22px; height: 22px; margin-bottom: 36px; transition: transform .6s cubic-bezier(.19,1,.22,1); }
+.mh.is-up .mh__arrow { transform: rotate(180deg); }
+.mh__name { position: absolute; left: 0; bottom: 6vh; white-space: nowrap; }
+.mh__track { display: inline-flex; will-change: transform; }
+.mh__grp { display: flex; align-items: center; flex: none; }
+.mh__grp a { display: block; flex: none; margin-right: clamp(48px, 5vw, 92px); opacity: .95; transition: opacity .2s; }
+.mh__grp a:hover { opacity: 1; }
+.mh__grp img { display: block; height: calc(clamp(52px, 7.2vw, 120px) * var(--s, 1)); width: auto; }
+.foot { padding-top: 0; }
+.mh--foot { margin-bottom: 96px; }
+.mh--foot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 100%); pointer-events: none; }
+.mh--foot > * { z-index: 1; }
+.mh__role { left: 74%; top: 26%; right: var(--gap); }
+.mh__role .mh__arrow { width: 14px; height: 14px; margin-bottom: 22px; }
+.mh__role .btn { padding: 9px 14px; font-size: 13px; }
+.mh__role .intro__act { gap: 6px; }
+.mh__lab { font-size: 13px; opacity: .85; margin-bottom: 9px; }
+.mh__big { font-size: clamp(22px, 2.16vw, 36px); line-height: 1.06; letter-spacing: -0.03em; max-width: 13ch; margin-bottom: 18px; }
+.mh__role .intro__act { justify-content: flex-start; }
+.btn--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.btn--line:hover { background: #fff; color: var(--ink); }
+.hdr.is-onhero { mix-blend-mode: normal; color: #fff; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 760px) {
+  .mh { min-height: 520px; }
+  .mh__img { object-position: 50% 20%; }
+  .mh__loc { display: none; }
+  .mh__role { left: var(--gap); top: auto; bottom: calc(4vh + 96px); font-size: 22px; }
+  .mh__arrow { margin-bottom: 18px; width: 18px; height: 18px; }
+  .mh__name { bottom: 4vh; }
+  .mh__grp img { height: calc(52px * var(--s, 1)); }
+  .mh__grp a { margin-right: 44px; }
+  .mh--foot { margin-bottom: 56px; }
+  .mh--foot::after { background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.6) 100%); }
+  .mh__lab { font-size: 15px; margin-bottom: 8px; }
+  .mh__big { font-size: 22px; margin-bottom: 14px; }
+  .mh__lab { font-size: 12px; }
+  .mh__role { right: var(--gap); }
+}
+
+/* Selected work: Motto-style square grid */
+.sw { padding: 110px 0 120px; }
+.sw__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: 48px; }
+.sw__title { font-size: clamp(56px, 6.9vw, 112px); font-weight: 500; line-height: .92; letter-spacing: -0.045em; }
+.sw__side { max-width: 470px; display: flex; flex-direction: column; gap: 20px; }
+.sw__side .intro__pos { font-size: 20px; max-width: none; }
+.sw__side .intro__act { justify-content: flex-start; }
+.sw__grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; row-gap: 56px; }
+.pcard { display: block; color: inherit; }
+.pcard .media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--wash); }
+.pcard .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease, transform 1.2s cubic-bezier(.19,1,.22,1); }
+.pcard .media img.is-on { opacity: 1; }
+.pcard .media img[src$="tn_plane_nose.jpg"] { object-position: 50% 40%; }
+.pcard:hover .media img.is-on { transform: scale(1.03); }
+.pcard__go { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--signal); display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .35s ease, transform .5s cubic-bezier(.19,1,.22,1); }
+.pcard__go svg { width: 30px; height: 30px; }
+.pcard:hover .pcard__go { opacity: 1; transform: scale(1); }
+.pcard__cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 14px; font-size: 17px; line-height: 1.3; }
+.pcard__name { display: block; font-weight: 500; transition: color .2s; }
+.pcard__short { display: block; color: var(--mute); }
+.pcard__sector { color: var(--mute); text-transform: uppercase; font-size: 13px; letter-spacing: .04em; text-align: right; padding-top: 3px; }
+.pcard:hover .pcard__name { color: var(--hover); }
+@media (max-width: 760px) {
+  .sw { padding: 64px 0 80px; }
+  .sw__head { flex-direction: column; align-items: flex-start; gap: 22px; margin-bottom: 30px; }
+  .sw__title { font-size: 54px; }
+  .sw__side .intro__pos { font-size: 18px; }
+  .sw__grid { grid-template-columns: 1fr; row-gap: 36px; }
+  .pcard__go { display: none; }
+  .pcard__cap { font-size: 16px; }
+}
+
+/* Behind the work: Cotton-style scattered photo wall (About) */
+.bts { padding: 40px 0 120px; }
+.bts__head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-bottom: 44px; border-top: 1px solid rgba(0,0,0,.12); padding-top: 18px; }
+.bts__head h2 { font-size: 15px; font-weight: 400; color: var(--mute); }
+.bts__head p { grid-column: 2 / span 2; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.2; letter-spacing: -0.025em; max-width: 30ch; }
+.bts__wall { columns: 3; column-gap: 22px; }
+.bts__item { break-inside: avoid; margin: 0 0 22px; }
+.bts__item:nth-child(3n+2) { margin-top: 64px; }
+.bts__item:nth-child(4n+3) { padding: 0 9%; }
+.bts__item img, .bts__item video { display: block; width: 100%; height: auto; background: var(--wash); }
+.bts__item figcaption { font-size: 14px; line-height: 1.35; color: var(--mute); padding-top: 9px; max-width: 40ch; }
+@media (max-width: 760px) {
+  .bts { padding: 24px 0 72px; }
+  .bts__head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 26px; }
+  .bts__head p { grid-column: 1; font-size: 22px; }
+  .bts__wall { columns: 2; column-gap: 12px; }
+  .bts__item { margin-bottom: 14px; }
+  .bts__item:nth-child(3n+2) { margin-top: 28px; }
+  .bts__item:nth-child(4n+3) { padding: 0; }
+  .bts__item figcaption { font-size: 12px; }
+}
+
+/* Brain mark before THE BIG IDEAS, gently waving like a flag */
+.intro__mark { display: inline-block; height: .74em; width: auto; margin-right: .14em; vertical-align: -0.02em; transform-origin: 20% 60%; animation: markWave 2.8s ease-in-out infinite alternate; will-change: transform; }
+@keyframes markWave {
+  0%   { transform: perspective(600px) rotateY(-22deg) rotateZ(-3deg) skewY(2deg); }
+  50%  { transform: perspective(600px) rotateY(6deg) rotateZ(1deg) skewY(-1deg); }
+  100% { transform: perspective(600px) rotateY(24deg) rotateZ(3deg) skewY(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .intro__mark { animation: none; } }
+
+/* Case page, Motto-style */
+.case { padding-top: 96px; }
+.mq { display: block; overflow: hidden; white-space: nowrap; margin: 0 calc(var(--gap) * -1); font-size: clamp(64px, 10.6vw, 180px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; text-transform: uppercase; }
+.mq__track { display: inline-flex; animation: mqRun 32s linear infinite; will-change: transform; }
+.mq__half { display: inline-flex; flex: none; }
+.mq__u { display: inline-flex; align-items: center; padding-right: .3em; }
+.mq__mark { display: inline-block; position: relative; width: .75em; height: .6em; margin-left: .3em; --d: .0104em; }
+@media (prefers-reduced-motion: reduce) { .mq__mark { animation: none; } }
+@keyframes mqRun { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mq__track { animation: none; } }
+.cintro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 56px 0 22px; }
+.cintro__text { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.cintro__lead { font-size: clamp(24px, 2.5vw, 38px); line-height: 1.16; letter-spacing: -0.025em; font-weight: 400; max-width: 22ch; }
+.cintro__meta { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+.cintro__meta dt { font-size: 13px; color: var(--mute); margin-bottom: 4px; }
+.cintro__meta dd { font-size: 15px; }
+.cintro__img { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--wash); }
+.cintro__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cintro__img--tall { aspect-ratio: 4 / 5; width: min(100%, 520px); justify-self: end; }
+@media (max-width: 760px) { .cintro__img--tall { width: 100%; } }
+.chero { aspect-ratio: 1.414; max-height: 94vh; width: 100%; overflow: hidden; background: var(--wash); margin-bottom: 120px; }
+.chero img, .chero video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-bottom: 96px; }
+.chap__lab { font-size: 16px; line-height: 1.35; }
+.chap__lab span { display: block; color: var(--mute); }
+.chap__body { grid-column: 2 / span 2; }
+.chap__body p { font-size: clamp(22px, 2.1vw, 34px); line-height: 1.22; letter-spacing: -0.025em; font-weight: 400; max-width: 32ch; }
+.chap.is-idea .chap__body { padding: 28px 32px 32px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--signal); background: rgba(20,92,209,.045); }
+.chap.is-idea .chap__lab { color: var(--signal-ink); }
+.det { grid-column: 2 / span 2; border-top: 1px solid rgba(0,0,0,.14); }
+.det div { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.14); font-size: 16px; }
+.det dd { text-align: right; max-width: 60%; }
+.case .fig, .case .film__frame { border-radius: 0; }
+.case .film { padding-bottom: 22px; }
+.case .rows { padding-bottom: 72px; }
+.cnext { padding: 40px 0 120px; }
+.cnext__nav { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(0,0,0,.14); padding-top: 16px; font-size: 16px; color: var(--mute); margin-bottom: 18px; }
+.cnext__nav a { color: var(--ink); }
+.cnext__nav a:hover, .cnext__mq:hover { color: var(--hover); }
+.cnext__mq { display: block; }
+.cbar { position: fixed; left: var(--gap); right: var(--gap); bottom: 18px; z-index: 40; display: flex; justify-content: space-between; align-items: center; pointer-events: none; transition: opacity .3s ease, transform .4s cubic-bezier(.19,1,.22,1); }
+.cbar.is-off { opacity: 0; transform: translateY(20px); }
+.cbar > * { pointer-events: auto; }
+.cbar__idea { display: inline-flex; align-items: center; gap: 22px; padding: 8px 8px 8px 22px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 4px 24px rgba(0,0,0,.10); }
+.cbar__idea i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--wash); transition: background .2s, color .2s; }
+.cbar__idea:hover i { background: var(--signal); color: #fff; }
+.cbar__view { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.10); }
+.cbar__view button { border: 0; background: none; font: inherit; font-size: 15px; padding: 9px 18px; border-radius: 999px; cursor: pointer; color: var(--ink); }
+.cbar__view button.is-on { background: var(--ink); color: #fff; }
+body.is-reading .case :is(.cintro__img, .chero, .film, .row--full, .row--pair, .row--trio, .fig, .film__frame, .cap) { display: none; }
+body.is-reading .case .cintro { grid-template-columns: 1fr; }
+body.is-reading .case .row { display: block; padding-bottom: 40px; }
+@media (max-width: 760px) {
+  .case { padding-top: 72px; }
+  .mq { font-size: 19vw; }
+  .cintro { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+  .cintro__meta { gap: 16px 32px; }
+  .chero { aspect-ratio: 4 / 5; margin-bottom: 64px; }
+  .chap { grid-template-columns: 1fr; gap: 12px; padding-bottom: 56px; }
+  .chap__body, .det { grid-column: 1; }
+  .chap__body p { font-size: 21px; }
+  .chap.is-idea .chap__body { padding: 20px; }
+  .det div { font-size: 14px; }
+  .cbar { bottom: 12px; left: 12px; right: 12px; }
+  .cbar__idea { font-size: 13px; padding: 5px 5px 5px 14px; gap: 10px; }
+  .cbar__idea i { width: 28px; height: 28px; }
+  .cbar__view button { font-size: 12px; padding: 7px 11px; }
+}
+
+/* Header brain mark, spinning 360° */
+:root { --brain: url("data:image/png;base64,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"); }
+.hdr__brain { display: block; position: relative; width: 30px; height: 24px; --d: .29px; --shine: #2a2a2a; }
+/* 3D brain: stacked layers give it real thickness as it turns */
+.b3d { transform-style: preserve-3d; animation: brainSpin 4s linear infinite; }
+.b3d i { position: absolute; inset: 0; --b: color-mix(in srgb, currentColor 62%, #9a9a96); background: linear-gradient(105deg, var(--b) 41%, var(--shine, #f2f2ee) 50%, var(--b) 59%) 0 0 / 320% 100% no-repeat; animation: brainShine 4s linear infinite; -webkit-mask: var(--brain) center / contain no-repeat; mask: var(--brain) center / contain no-repeat; transform: translateZ(calc((var(--z) - 8.5) * var(--d))); }
+.b3d i:first-child, .b3d i:last-child { --b: currentColor; }
+@media (prefers-reduced-motion: reduce) { .b3d, .b3d i { animation: none; } }
+@keyframes brainShine { 0% { background-position: 50% 0; } 10% { background-position: 100% 0; } 10.01%, 40% { background-position: 0% 0; } 60% { background-position: 100% 0; } 60.01%, 90% { background-position: 0% 0; } 100% { background-position: 50% 0; } }
+@keyframes brainSpin { from { transform: perspective(300px) rotateX(-8deg) rotateY(0deg); } to { transform: perspective(300px) rotateX(-8deg) rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hdr__brain { animation: none; } }
+
+.row--reels { grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.row--reels .row__text { padding-right: 20px; }
+.reel9 { aspect-ratio: 9 / 16; overflow: hidden; background: var(--wash); }
+.reel9 video { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.is-reading .case .reel9 { display: none; }
+@media (max-width: 760px) {
+  .row--reels { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row--reels .row__text { grid-column: 1 / -1; padding: 0 0 8px; }
+}
+
+.fig--clip { aspect-ratio: 16 / 9; }
+.fig--narrow { width: min(100%, 980px); margin: 0 auto; }
+.fig--clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.row--duo { display: flex; gap: var(--gap); }
+.fig--duo { margin: 0; min-width: 0; }
+.fig--duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.is-reading .case .row--duo { display: none; }
+@media (max-width: 760px) { .row--duo { gap: 8px; } }
+
+/* FRONTAL concept */
+.frc { padding: 24px 0 120px; }
+.frc__head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 72px; }
+.frc__head > div { grid-column: 2 / span 2; }
+.frc__lab { font-size: 16px; color: var(--mute); }
+.frc__title { font-size: clamp(34px, 3.6vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 24px; }
+.frc__lead { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -0.015em; max-width: 40ch; }
+.frc__steps { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(0,0,0,.14); margin: 0 -22px 110px; }
+.frc__steps li { padding: 28px 22px 0; position: relative; }
+.frc__steps li + li { border-left: 1px solid rgba(0,0,0,.14); }
+.frc__ico { aspect-ratio: 4 / 3; overflow: hidden; background: var(--wash); display: grid; place-items: center; margin-bottom: 18px; color: var(--ink); }
+.frc__ico svg { width: 50%; height: 66%; }
+.frc__ico--img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frc__ico--s.frc__ico--img { width: 140px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.frc__ico--s.frc__ico--img img { object-fit: contain; padding: 10px; }
+.frc__mark { display: block; width: 36%; aspect-ratio: 276 / 320; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.frc__n { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.frc h4 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.frc__steps p:not(.frc__n), .frc__grid p { font-size: 15px; line-height: 1.45; color: var(--mute); max-width: 34ch; }
+.frc__ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 36px; }
+.frc__sub { grid-column: 2 / span 2; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -0.015em; max-width: 40ch; }
+.frc__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 22px; }
+.frc__grid article { border-top: 1px solid rgba(0,0,0,.14); padding-top: 22px; }
+.frc__grid .frc__n { margin-bottom: 14px; }
+.frc__ico--s { width: 96px; margin-bottom: 18px; }
+.frc__close { margin: 96px 0 0 calc((100% - 44px) / 3 + 22px); font-size: clamp(22px, 2.1vw, 34px); line-height: 1.22; letter-spacing: -0.025em; max-width: 32ch; }
+body.is-reading .case .frc__ico { display: none; }
+@media (max-width: 760px) {
+  .frc { padding: 8px 0 72px; }
+  .frc__head, .frc__ph { grid-template-columns: 1fr; gap: 10px; margin-bottom: 40px; }
+  .frc__head > div, .frc__sub { grid-column: 1; }
+  .frc__steps { grid-template-columns: 1fr 1fr; margin: 0 -10px 64px; }
+  .frc__steps li { padding: 20px 10px 24px; }
+  .frc__steps li:nth-child(3) { border-left: 0; }
+  .frc__grid { grid-template-columns: 1fr 1fr; gap: 32px 14px; }
+  .frc__ico--s { width: 72px; }
+  .frc__close { margin: 56px 0 0; font-size: 22px; }
+}
+
+.chap--name .nm__word { display: flex; align-items: baseline; gap: .5em; flex-wrap: wrap; font-size: clamp(48px, 6vw, 96px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 18px; max-width: none; }
+.chap--name .nm__word span { font-weight: 500; letter-spacing: 0; }
+.chap--name .nm__origin { font-size: 16px; line-height: 1.4; color: var(--mute); margin-bottom: 22px; letter-spacing: 0; max-width: none; }
+@media (max-width: 760px) { .chap--name .nm__word { font-size: 44px; } }
+
+.pcard .media--video { background: #000; }
+.pcard .media--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
 <header class="hdr" id="hdr">
   <a class="hdr__mark" href="#work" aria-label="Mostafa Ibrahime, home">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="12" cy="12" r="4" fill="currentColor"></circle></svg>
+    <span class="hdr__brain b3d" aria-hidden="true"><i style="--z:0"></i><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><i style="--z:11"></i><i style="--z:12"></i><i style="--z:13"></i><i style="--z:14"></i><i style="--z:15"></i><i style="--z:16"></i><i style="--z:17"></i></span>
     <span class="hdr__name">Mostafa Ibrahime</span>
   </a>
   <span class="hdr__page" id="hdrPage">Work</span>
@@ -312,13 +657,14 @@ a, button { transition: color .2s ease, background-color .2s ease; }
     <a href="#services" data-nav="services">Services</a>
     <a href="#about" data-nav="about">About</a>
     <button type="button" id="toContact">Contact</button>
+    <a class="hdr__cta" id="hdrCta" href="#" target="_blank" rel="noopener">Book a call</a>
   </nav>
 </header>
 
 <main id="main"></main>
 
 <footer class="foot" id="contact">
-  <p class="foot__big">Every brand already has its idea. Let’s find yours.</p>
+  <div id="footHero"></div>
   <div class="grid3 foot__cols">
     <div>
       <span class="lab">Email</span>
@@ -352,15 +698,13 @@ const CASES = [
     challenge: 'The client arrived with a name: “5th Star”. It tied a brand meant to unite every Australian to the current flag, its colonial-era symbolism and an open public debate. It is also the faintest star in the constellation.',
     insight: 'A competitive analysis of four players showed one vacant space: inclusive, knowledge-driven luxury, free of political polarisation. The land is the one thing every Australian shares.',
     idea: 'The land grants its light, vastness and belonging to everyone who steps upon it. The name became COASTRA; the platform, Boundless Horizon.',
+    concept: { title: "From a shared land to a boundless horizon.", lead: "The client arrived with “5th Star”: divisive, unstable as a symbol and hard to use. A competitive analysis of four players showed one vacant space: inclusive, knowledge-driven luxury, free of political polarisation. The land is the one thing every Australian shares, so the land became the source of the brand.", steps: [{ img: "cx_67", h: "The name", p: "“5th Star” was set aside. COASTRA was chosen over Biora and Nullara." }, { img: "co_019c", h: "The source", p: "Historic maritime charts and the Bunda Cliffs: for centuries, the navigator’s sign of arrival." }, { img: "co_033", h: "Geography into geometry", p: "Every angle is a bearing: the axes follow the compass, the edge the cliff, the base the horizon." }, { img: "cx_75", h: "The mark", p: "Cliff, bearing and horizon held in one circle, like a navigator’s instrument." }], lab: "(Platform)", sub: "Boundless Horizon: one platform for everyone the land embraces.", pillars: [{ h: "Positioning", p: "The first Australian brand to shape an inclusive luxury culture that welcomes everyone." }, { h: "Audience", p: "Modern coastal natives, first- and second-generation immigrants and urban Aboriginal youth." }, { h: "Values", p: "A Land for All, Sovereign Elegance, Rooted Authenticity." }], close: "The land grants its light, vastness and belonging to everyone who steps upon it. Gilded and framed, the mark reads as heritage, not trend." },
     rows: [
-      { t: 'text', h: 'The name', p: 'I advised against “5th Star”: divisive, unstable as a symbol, and hard to use — a number plus a word breaks down on labels, apparel and packaging. The client agreed. COASTRA was chosen over Biora and Nullara.', img: 'cx_67', alt: 'The COASTRA wordmark embossed on brown leather' },
       { t: 'full', img: 'cx_49', alt: 'COASTRA campaign: a man in a printed silk shirt looking out to sea, with the gold bird and the line Luxury is an invitation' },
-      { t: 'text', right: true, h: 'Positioning', p: '“The first Australian brand to shape an inclusive luxury culture that welcomes everyone.” Built for modern coastal natives, first- and second-generation immigrants and urban Aboriginal youth. Values: A Land for All, Sovereign Elegance, Rooted Authenticity.', img: 'cx_51', alt: 'COASTRA campaign on the Sydney harbour shore with illustrated COASTRA stamps' },
-      { t: 'pair', imgs: ['co_019c', 'co_024c'], alts: ['Historic maritime charts of the Australian coastline', 'Research collage of the Bunda Cliffs'], cap: 'Derived from historic maritime charts and the Bunda Cliffs — for centuries, the navigator’s sign of arrival.' },
-      { t: 'text', h: 'Geography into geometry', p: 'Every angle in the mark is a bearing, not an arbitrary decision. Its axes follow the compass, its edge follows the cliff’s profile and its base is the uninterrupted horizon.', img: 'co_033', alt: 'Cliff photograph with the mark’s edge traced along its profile', contain: true },
+      { t: 'full', img: 'cx_51', alt: 'COASTRA campaign on the Sydney harbour shore with illustrated COASTRA stamps' },
+      { t: 'full', img: 'co_024c', alt: 'Research collage of the Bunda Cliffs', cap: 'Derived from historic maritime charts and the Bunda Cliffs — for centuries, the navigator’s sign of arrival.' },
       { t: 'pair', imgs: ['co_034', 'co_035'], alts: ['An antique compass beside a measured bearing angle', 'The curve of the horizon seen from space'], contain: true },
       { t: 'full', img: 'co_025', alt: 'Hand sketches of the mark on a navigational grid', cap: 'Sketching the mark on a navigational grid.', contain: true },
-      { t: 'text', right: true, h: 'The mark', p: 'Cliff, bearing and horizon held in one circle, like a navigator’s instrument. Gilded and framed over a painted Australian harbour, it reads as heritage, not trend.', img: 'cx_75', alt: 'The COASTRA emblem in gold inside a gilded frame over a painted Sydney harbour scene' },
       { t: 'pair', imgs: ['co_054', 'cx_68'], alts: ['The COASTRA emblem embossed on green fabric', 'A blue COASTRA tote bag with the emblem and Boundless Horizon script'], cap: 'One mark across fabric, leather and everyday objects.' },
       { t: 'full', img: 'cx_61', alt: 'COASTRA poster on a street advertising column' },
       { t: 'pair', imgs: ['cx_57', 'cx_59'], alts: ['Two COASTRA posters on street stands', 'A tall COASTRA sign with illustrated stamps in a city plaza'], cap: 'Boundless Horizon in the city.' },
@@ -375,33 +719,25 @@ const CASES = [
   {
     id: 'haseen', name: 'Haseen', short: 'derived from a fortress',
     line: 'The International Fatwa Reference: a global platform under Egypt’s Dar Al-Ifta that brings sharia knowledge and fatwa expertise together, online and with AI.',
-    market: 'Egypt → global', sector: 'Religious knowledge platform', derived: 'A fortress', role: 'Naming and brand strategy', credit: 'Visual identity by Shoair Art, built on this strategy.',
-    thumbs: ['hs_51', 'hs_32', 'hs_43'], hero: 'hs_51', film: 'films/haseen.mp4', filmPoster: 'hsv_poster',
+    market: 'Egypt → global', sector: 'Religious knowledge platform', derived: 'A fortress', role: 'Full brand strategy, naming and strategic lead', credit: 'Visual identity by Shoair Art, built on this strategy.', roleNote: 'I owned the brand strategy end to end and named the platform Haseen. Through the identity work, I led the team to make sure every element matched the strategy: each design decision checked against it, so the result is considered and studied, not decorative.',
+    thumbs: ['hn_app', 'hs_51', 'hs_32'], hero: 'hs_51', film: 'films/haseen.mp4', filmPoster: 'hsv_poster',
     challenge: 'Religious questions now meet a crowded field of doubt: social feeds, unsourced answers and AI that guesses. A question about faith deserves one clear answer, standing on a reference people already trust.',
     insight: 'Every audience wants protection, each in its own way. The asker wants privacy without judgement. The researcher wants sources without simplification. The mufti wants precedent without losing the decision. Institutions want a shared reference without being dictated to.',
     idea: 'Haseen: fortified. A platform that protects the question, the answer and the heritage behind it, moving people from crowded doubt to knowledge with a chain of reference.',
+    concept: { title: "From crowded doubt to a fortress of knowledge.", lead: "Haseen comes from the Arabic root ḥ-ṣ-n: a fortress, something protected and hard to breach. It names exactly what the platform does. It guards the asker’s privacy, protects every answer from error and machine guesswork, and keeps a century of Dar Al-Ifta scholarship intact for those who come next.", steps: [{ img: "hs_4", h: "The root", p: "ḥ-ṣ-n: a fortress, something protected and hard to breach." }, { img: "hs_43", h: "The line", p: "The heritage of those who came before, and a fortress for those who come after." }, { img: "hs_11", h: "The elements", p: "The arch for protection, the window for knowledge, the radiant mark for insight, the spark for clarity." }, { img: "hs_25", h: "The fortress, online", p: "An AI that answers only from a century of sharia scholarship, never from guesswork." }], lab: "(What it stands for)", sub: "Three promises, each one a wall of the fortress.", pillars: [{ h: "A clear answer", p: "One pure answer, free from machine hallucination or a list of maybes." }, { h: "Deep roots", p: "Grounded in an institutional heritage that no tech competitor can own." }, { h: "A safe space", p: "Complete privacy that respects the asker and protects them from judgement." }], close: "The past is the source, the platform is the protection. A personal fatwa service where a mufti from Dar Al-Ifta answers and seals each question, in private." },
     rows: [
-      { t: 'text', h: 'The name', p: 'Haseen comes from the Arabic root ḥ-ṣ-n: a fortress, something protected and hard to breach. It names exactly what the platform does. It guards the asker’s privacy, protects every answer from error and machine guesswork, and keeps a century of Dar Al-Ifta scholarship intact for those who come next.', img: 'hs_4', alt: 'The Haseen calligraphic wordmark in large scale on green' },
-      { t: 'text', right: true, h: 'The line', p: '“Turath man sabaqu, wa hisn man lahiqu”: the heritage of those who came before, and a fortress for those who come after. The name, explained in one sentence: the past is the source, the platform is the protection.', img: 'hs_43', alt: 'Haseen flags and the line on a green panel' },
       { t: 'cols', h: 'Who it protects', items: [
         { h: 'The asker', p: 'Carries a private question, often for months. Wants full privacy and an answer without blame. Leaves feeling heard, unjudged and lighter.' },
         { h: 'The researcher', p: 'Builds a study, a sermon or a lesson. Wants every opinion, its evidence, where scholars differ and a full chain of citation. Gets a tool that works an issue the way scholars do.' },
         { h: 'The mufti', p: 'Issues and reviews fatwas. Wants fast access to precedent and sources, with the final decision still in his hands. Gains back time for the case itself.' },
         { h: 'Fatwa authorities worldwide', p: 'Want integrated data and a disciplined reference across borders and languages. Become part of one fatwa system, built on a shared heritage rather than lone opinion.' }
       ] },
-      { t: 'cols', h: 'What it stands for', items: [
-        { h: 'A clear answer', p: 'One pure answer, free from machine hallucination or a list of maybes.' },
-        { h: 'Deep roots', p: 'Grounded in an institutional heritage that no tech competitor can own.' },
-        { h: 'A safe space', p: 'Complete privacy that respects the asker and protects them from judgement.' }
-      ] },
-      { t: 'text', h: 'Strategy into identity', p: 'Every element of the visual identity traces back to the name. The arch stands for protection and reference, the window for the door to knowledge, the radiant mark for insight, and the spark for the moment an answer becomes clear.', img: 'hs_11', alt: 'The ten Haseen graphic elements: radiant mark, stars, arch, window, crescent, flora, diamond rhythm and spark' },
       { t: 'pair', imgs: ['hs_5', 'hs_7'], alts: ['The Haseen lockup: the International Fatwa Reference', 'The Haseen Arabic and Latin lockup'] },
       { t: 'pair', imgs: ['hs_14', 'hs_15'], alts: ['Haseen elements as coloured tiles: arch, light, growth, rhythm, structure, radiance', 'A Haseen pattern built from the elements'] },
       { t: 'full', img: 'hs_16', alt: 'The Haseen elements rendered in relief' },
       { t: 'pair', imgs: ['hs_18', 'hs_19'], alts: ['Haseen artworks with scholars in a library', 'Haseen artworks framed in arches'] },
       { t: 'full', img: 'hs_20', alt: 'A Haseen campaign composition with books, arches and the radiant mark' },
       { t: 'pair', imgs: ['hs_22', 'hs_23'], alts: ['Haseen banners in a library', 'A Haseen artwork beside Al-Azhar mosque'] },
-      { t: 'text', right: true, h: 'The fortress, online', p: 'An AI that answers only from a century of sharia scholarship, never from guesswork. And a personal fatwa service where a mufti from Dar Al-Ifta answers and seals each question, in private.', img: 'hs_25', alt: 'The Haseen website: AI that answers from a century of sharia knowledge' },
       { t: 'pair', imgs: ['hs_26', 'hs_30'], alts: ['Haseen website sections', 'A Haseen fatwa document and the request form'] },
       { t: 'full', img: 'hs_32', alt: 'Haseen on a stage screen' },
       { t: 'full', natural: true, img: 'hn_ooh', alt: 'Three Haseen posters in a station: the star, the diamond rhythm and the arch' },
@@ -419,24 +755,19 @@ const CASES = [
     id: 'al-qusoor-al-hamra', name: 'Al Qusoor Al Hamra', short: 'derived from its own name',
     line: 'A Riyadh real-estate developer selling luxury homes to investors and families.',
     market: 'Riyadh, Saudi Arabia', sector: 'Real estate development', derived: 'Its own name', role: 'Strategy, concept, identity',
-    thumbs: ['qx_21', 'qx_3', 'qx_11'], hero: 'qx_21', film: 'films/qusoor.mp4', filmPoster: 'qx_41',
+    thumbs: ['qx_cover', 'qx_21', 'qx_3'], hero: 'qx_21', film: 'films/qusoor.mp4', filmPoster: 'qx_41',
     challenge: 'Investors in Riyadh’s luxury market buy safety, status and growth. The brand had to promise all three with a story of its own.',
     insight: 'Al Qusoor Al Hamra means “The Red Palaces”. So does Alhambra. The name already pointed to one of the greatest landmarks of Islamic architecture in Al-Andalus.',
     idea: 'Read the name literally and let the palace build the brand: every architectural element became a promise to the investor.',
+    concept: { title: "From a name to a palace of promises.", lead: "Al Qusoor Al Hamra means “The Red Palaces”. So does Alhambra. The name already pointed to one of the greatest landmarks of Islamic architecture in Al-Andalus, so the brand read it literally and let the palace build the story.", steps: [{ img: "qu_006", h: "Research", p: "The Alhambra’s columns, arcades, fortifications and towers, and what each could mean to someone placing capital." }, { img: "qu_007", h: "Reduction", p: "The palace reduced to simple shapes." }, { img: "qx_11", h: "A royal seal", p: "Columns, arch, angles and crown read as one skyline, struck in gold on palace red." }, { img: "qx_34", h: "Every channel", p: "“Spaces That Tell Your Story” carries the palace into the street." }], lab: "(Architecture into promises)", sub: "Every architectural element became a promise to the investor.", pillars: [{ img: "qu_009", h: "Solid columns", p: "Your investment stands on many pillars, not one bet." }, { img: "qu_010", h: "The soaring arch", p: "A gateway to a studied opportunity." }, { img: "qu_011", h: "Defensive angles", p: "Assets guarded like a fortress." }, { img: "qu_012", h: "The tiered crown", p: "A rising growth chart." }, { img: "qu_008", h: "The red", p: "Land and lasting value that matures like a ruby." }], close: "The mark works as a seal of status, not just a logo." },
     rows: [
-      { t: 'text', h: 'Research', p: 'Studying the Alhambra’s columns, arcades, fortifications and towers — and what each could mean to someone placing capital.', img: 'qu_006', alt: 'Research board of Alhambra photographs and architectural sketches', contain: true },
-      { t: 'pair', imgs: ['qu_007', 'qu_008'], alts: ['Alhambra elements reduced to simple shapes', 'Ruby, crown and fortress references'], contain: true },
-      { t: 'text', right: true, h: 'Architecture into promises', p: 'Solid columns: your investment stands on many pillars, not one bet. The soaring arch: a gateway to a studied opportunity. Defensive angles: assets guarded like a fortress. The tiered crown: a rising growth chart. The red: land and lasting value that matures like a ruby.', img: 'qx_41', alt: 'The Qusoor Hamra mark and bilingual name in copper on a terracotta wall' },
-      { t: 'pair', imgs: ['qu_009', 'qu_010'], alts: ['Abstracted solid columns', 'Abstracted soaring arch'], contain: true },
-      { t: 'pair', imgs: ['qu_011', 'qu_012'], alts: ['Abstracted defensive angles', 'Abstracted tiered crown'], contain: true },
+      { t: 'full', img: 'qx_41', alt: 'The Qusoor Hamra mark and bilingual name in copper on a terracotta wall' },
       { t: 'video', h: 'The idea in motion', p: 'Arches, columns and the ruby come together into the mark. The whole derivation in one vertical film, made for social.', video: 'films/qusoor_vertical.mp4', poster: 'qv_poster' },
-      { t: 'text', h: 'A royal seal', p: 'Columns, arch, angles and crown read as one skyline. Struck in gold on palace red, the mark works as a seal of status, not just a logo.', img: 'qx_11', alt: 'A red card with the gold Qusoor Hamra mark and the brand line in relief' },
       { t: 'full', img: 'qx_3', alt: 'A red cloth-bound Qusoor Hamra book: Spaces that tell your story' },
       { t: 'pair', imgs: ['qx_9', 'qx_12'], alts: ['A red Qusoor Hamra envelope with the brand line', 'Qusoor Hamra business cards on textured white stock'] },
       { t: 'full', img: 'qx_51', alt: 'Qusoor Hamra red book cover and an open spread: Your favorite sport just steps away' },
       { t: 'pair', imgs: ['qx_7', 'qx_8'], alts: ['A blue Qusoor Hamra flyer: Spaces that tell your story', 'A green Qusoor Hamra flyer: Your favorite sport just steps away'] },
       { t: 'full', img: 'qx_4', alt: 'A man reading the Qusoor Hamra magazine with the gold mark over green marble' },
-      { t: 'text', right: true, h: 'One line, every channel', p: '“Spaces That Tell Your Story” carries the palace into the street — from the sales poster with the unit price to rooftop billboards and city hoardings.', img: 'qx_34', alt: 'Qusoor Hamra street poster in Arabic with the unit price' },
       { t: 'full', img: 'qx_14', alt: 'A Qusoor Hamra rooftop billboard on two faces, white and red' },
       { t: 'pair', imgs: ['qx_16', 'qx_17'], alts: ['A street hoarding with an aerial view of the community', 'A hoarding: Your favorite sport just steps away'] },
       { t: 'full', img: 'qx_40', alt: 'A corridor wall: Spaces that tell your story, with the unit price' },
@@ -452,10 +783,8 @@ const CASES = [
     challenge: 'Real-estate investors look for one thing above all: value that holds.',
     insight: 'Gemstones are the oldest proof of lasting value. Emerald, diamond, cobalt and basalt keep their worth and grow with time.',
     idea: 'The facets of a gem became the four things Istidama sells: space, urban planning, dimension and layers.',
+    concept: { title: "From a gemstone to value that holds.", lead: "Real-estate investors look for one thing above all: value that holds. Gemstones are the oldest proof of lasting value. Emerald, diamond, cobalt and basalt keep their worth and grow with time.", steps: [{ img: "is_013", h: "The stone", p: "A cut emerald: value that keeps its worth and grows with time." }, { img: "is_006", h: "The construction", p: "A faceted mark built on a grid, every edge carrying the precision the brand promises." }, { img: "ix_87", h: "Carved", p: "From a cut emerald to a mark carved in stone: value that holds its shape." }, { img: "ix_80", h: "Facets into a language", p: "Every image is cut into a stone shape." }], lab: "(Facets)", sub: "The facets of the gem became the four things Istidama sells.", pillars: [{ h: "Space", p: "" }, { h: "Urban planning", p: "" }, { h: "Dimension", p: "" }, { h: "Layers", p: "" }], close: "Every message is a promise of lasting value: Sustainable Returns, Enduring Value, Prime Location, Luxury Living." },
     rows: [
-      { t: 'text', h: 'The gem', p: 'A faceted mark built on a construction grid, so every edge carries the same precision the brand promises investors.', img: 'is_006', alt: 'Construction drawing of the faceted Istidama gem', contain: true },
-      { t: 'pair', imgs: ['is_013', 'ix_87'], alts: ['A cut emerald', 'The Istidama gem carved into stone'], cap: 'From a cut emerald to a mark carved in stone: value that holds its shape.' },
-      { t: 'text', right: true, h: 'Facets into a language', p: 'The gem’s irregular facets became the brand’s frame. Every image is cut into a stone shape, and every message is a promise of lasting value: Sustainable Returns, Enduring Value, Prime Location, Luxury Living.', img: 'ix_80', alt: 'Istidama street poster: Sustainable Returns, with a garden courtyard cut into a stone shape' },
       { t: 'full', img: 'ix_77', alt: 'Istidama stationery: folders, cards, brochure, keyring and tape' },
       { t: 'pair', imgs: ['ix_78', 'ix_84'], alts: ['Istidama bilingual sign on a building', 'Istidama wordmark embossed in gold on blue-grey leather'] },
       { t: 'pair', imgs: ['ix_74', 'ix_75'], alts: ['Istidama folder: Sustainable Returns', 'Istidama book: We know what you need'] },
@@ -474,33 +803,31 @@ const CASES = [
     challenge: 'The café group was expanding. Its old logo was part of the brand’s history and loved by its regulars, but it could not flex across new uses or reflect where the business was heading.',
     insight: 'A full change would risk the loyal audience who love the place. The story was the asset; the drawing was the problem.',
     idea: 'Modernise everything while keeping the original story: the swan stays, redrawn to work everywhere the brand grows.',
+    concept: { title: "Keep the story, redraw the swan.", lead: "The old logo was part of the brand’s history and loved by its regulars, but it could not flex across new uses. A full change would risk the loyal audience who love the place. The story was the asset; the drawing was the problem.", steps: [{ img: "tg_00", h: "Before and after", p: "Not a full change, but a complete modernisation that keeps the original story." }, { img: "tgs_refs", h: "The research", p: "200+ swan references and a study of species, anatomy and movement." }, { img: "tgs_sketch", h: "The craft", p: "Sketch after sketch to find the most beautiful neck and body." }, { img: "tgs_build", h: "The mark", p: "The icon and the chosen typeface working in harmony, measured down to the spacing." }], close: "The swan and the name stayed; everything around them was rebuilt into one confident mark, flexible enough for print, packaging and interior design." },
     rows: [
-      { t: 'tall', h: 'Before and after', p: 'The hard strategic call: not a full change, but a complete modernisation that keeps the original story. The swan and the name stayed; everything around them was rebuilt into one confident mark.', imgs: ['tg_00', 'tg_04'], alts: ['The old Tegrensee logo above the new one', 'The new Tegrensee lockup on a printed bag'] },
-      { t: 'tall', h: 'The research', p: '200+ swan references and a study of species, anatomy and movement, to find a drawing style that could work flexibly in the real world.', imgs: ['tgs_refs', 'tgs_sketch'], alts: ['A research board of swan photographs, species charts and drawings', 'Hand sketches of the swan icon and the Arabic wordmark on dotted paper'] },
-      { t: 'tall', h: 'The craft', p: 'Sketch after sketch to find the most beautiful neck and body, flexible enough for print, packaging and interior design. The hardest part: making the icon and the chosen typeface work together in harmony, measured down to the spacing.', imgs: ['tgs_build', 'tgk_16'], alts: ['Construction of the Tegrensee lockup with its spacing measurements', 'The swan icon with the bilingual name on blue'] },
+      { t: 'pair', imgs: ['tg_04', 'tgk_16'], alts: ['The new Tegrensee lockup on a printed bag', 'The swan icon with the bilingual name on blue'] },
+      { t: 'video', loop: true, right: true, h: 'The redesign in motion', p: 'From the original swan to the new mark: the curves redrawn point by point, the Arabic wordmark set on its grid, and the new icon.', video: 'films/tg_logo.mp4', poster: 'tglv_poster' },
       { t: 'pair', imgs: ['tgk_21', 'tgk_25'], alts: ['The Arabic wordmark in blue', 'The Latin wordmark on blue'], cap: 'An Arabic and Latin wordmark drawn to sit side by side.' },
       { t: 'full', img: 'tg_cup', alt: 'A hand holding a blue Tegrensee cup' },
       { t: 'trio', imgs: ['tg_02', 'tg_07', 'tg_08'], alts: ['A Tegrensee pastry box', 'A blue Tegrensee shopping bag with the swan', 'A blue Tegrensee coffee bag against the sky'], cap: 'Packaging: the swan scaled up until it becomes the pattern.' },
       { t: 'trio', imgs: ['tg_03', 'tg_05', 'tg_10'], alts: ['A Tegrensee cap', 'A Tegrensee bucket hat', 'Tegrensee sugar sticks beside a coffee'] },
-      { t: 'tall', h: 'In every hand', p: 'From cups and boxes to merch and social, one swan carries the story the regulars already loved, now ready for every new branch.', imgs: ['tg_01', 'tg_11'], alts: ['Tegrensee cups and a box', 'A Tegrensee box held against the sky'] },
-      { t: 'tall', h: 'Street and feed', p: 'The same swan, scaled from a phone screen to a wall.', imgs: ['tg_06', 'tg_09'], alts: ['The Tegrensee Instagram on a phone', 'A Tegrensee poster on a wall'] }
+      { t: 'reels', h: 'Brand experience & touchpoints', p: 'The swan carried through the whole café: the box, the cup, the coffee bar and the space itself. One experience, from the first look to the last sip.', videos: ['films/tg_x1.mp4', 'films/tg_x2.mp4', 'films/tg_x3.mp4', 'films/tg_x4.mp4'], posters: ['tgx1_poster', 'tgx2_poster', 'tgx3_poster', 'tgx4_poster'] }
     ]
   },
   {
     id: 'qomel', name: 'Qomel', short: 'derived from subtraction',
     line: 'A Saudi pharmaceutical and medical-devices company with SAR 350M+ in capital, moving into its own factory and global export.',
     market: 'Saudi Arabia → global', sector: 'Pharmaceuticals', derived: 'Subtraction', role: 'Strategy, concept, identity',
-    thumbs: ['qa_07', 'qa_00', 'qa_06'], hero: 'qa_00', film: 'films/qomel.mp4', filmPoster: 'qmv_poster',
+    thumbs: ['qn_3', 'qa_07', 'qa_00'], hero: 'qa_00', film: 'films/qomel.mp4', filmPoster: 'qmv_poster',
     challenge: 'A company scaling into industry was carrying a logo that worked against it: glow and 3D effects, a meaningless tilt, five-plus greens and gradients, mismatched Arabic and English type, and an icon with no construction rules.',
     insight: 'A deep read of the global and local pharma market showed the product needed a visual seal of quality — worthy of a Saudi manufacturer exporting to the world, in line with Vision 2030.',
     idea: 'Remove, don’t add. Strategic debranding strips away the visual noise to reveal the company’s solid core.',
+    concept: { title: "Remove, don’t add.", lead: "A company scaling into industry was carrying a logo that worked against it: glow and 3D effects, a meaningless tilt, five-plus greens and gradients, mismatched Arabic and English type, and an icon with no construction rules.", steps: [{ img: "qo_041", h: "The audit", p: "An eight-point audit made the case for change with evidence, not taste." }, { img: "qo_012", h: "180+ forms", p: "Forms of the letter Q studied to reach a mark that is unique, memorable and simple." }, { img: "qo_011", h: "Engineered", p: "Calculated anchor points, molecular precision inspired by carbon, golden-ratio proportions." }, { img: "qo_013", h: "The core", p: "The visual noise stripped away to reveal the company’s solid core." }], lab: "(Why debranding)", sub: "Strategic debranding, argued point by point.", pillars: [{ h: "Scale", p: "More touchpoints need a mark that can’t be misused." }, { h: "Trust", p: "Consistency reads as professionalism." }, { h: "Global", p: "A simple system travels across markets and languages." }, { h: "Digital", p: "Clear at any size." }, { h: "Cost", p: "No special inks or fragile details." }], close: "A visual seal of quality, worthy of a Saudi manufacturer exporting to the world." },
     rows: [
-      { t: 'text', h: 'The audit', p: 'An eight-point audit of the old mark made the case for change with evidence, not taste.', img: 'qo_041', alt: 'Audit of the old Qomel logo with eight numbered issues', contain: true },
-      { t: 'text', right: true, h: 'Simple is engineered', p: '180+ forms of the letter Q were studied to reach a mark that is unique, memorable and simple — then built on calculated anchor points, a molecular precision inspired by carbon, and golden-ratio proportions.', img: 'qo_012', alt: 'The Q mark with its anchor points shown' },
-      { t: 'pair', imgs: ['qo_011', 'qo_029'], alts: ['Golden ratio circles on a dark green grid', 'The Q rebuilt from green dots'] },
-      { t: 'pair', imgs: ['qo_013', 'qo_028'], alts: ['The new Qomel Q symbol', 'The new Qomel wordmark'] },
+      { t: 'full', img: 'qo_029', alt: 'The Q rebuilt from green dots' },
+      { t: 'full', img: 'qo_028', alt: 'The new Qomel wordmark' },
       { t: 'full', img: 'qa_01', alt: 'Qomel stationery in deep green' },
-      { t: 'text', h: 'Why debranding', p: 'Scale: more touchpoints need a mark that can’t be misused. Trust: consistency reads as professionalism. Global: a simple system travels across markets and languages. Digital: clear at any size. Cost: no special inks or fragile details.', img: 'qa_06', alt: 'Green glass wayfinding signs for Research Labs and Reception' },
+      { t: 'full', img: 'qa_06', alt: 'Green glass wayfinding signs for Research Labs and Reception' },
       { t: 'full', natural: true, img: 'qn_8', alt: 'A Qomel billboard on a building: Innovative medicines with solid professional expertise' },
       { t: 'full', natural: true, img: 'qn_9', alt: 'A Qomel poster in a park: Continuous pharmaceutical innovation journey' },
       { t: 'full', natural: true, img: 'qn_10', alt: 'The Qomel website on a phone' },
@@ -518,14 +845,12 @@ const CASES = [
     id: 'streak', name: 'Streak', short: 'derived from the client’s own craft',
     line: 'A Saudi interior fit-out and events company that turns spaces and moments into lasting impressions.',
     market: 'Saudi Arabia', sector: 'Interior fit-out & events', derived: 'The client’s own craft', role: 'Strategy, concept, identity',
-    thumbs: ['st2_hall', 'st2_booth', 'st2_cube'], hero: 'st2_hall', film: '', filmPoster: 'stv_poster',
+    thumbs: ['st2_cube', 'st2_booth', 'st2_hall'], hero: 'st2_hall', film: '', filmPoster: 'stv_poster',
     challenge: 'Streak sells precision, teamwork and impact. Its identity had to prove that craft before a single project was shown.',
     insight: 'A fit-out company already speaks a design language: the elements and principles of interior design. So the brand should speak it too.',
     idea: 'One path from idea to impact — the falcon and its flock as a living symbol of seven design principles.',
+    concept: { title: "One path from idea to impact.", lead: "A fit-out company already speaks a design language: the elements and principles of interior design. Line, balance, rhythm, emphasis, harmony and unity, the principles Streak works with every day, became the brand’s foundation.", steps: [{ img: "st_003", h: "The craft", p: "The elements and principles of interior design." }, { img: "st_006", h: "The flight", p: "A falcon in flight and a flock of birds, mapped to the principles." }, { img: "st_008", h: "The symbol", p: "The flock symbol linked back to every principle." }], lab: "(Seven principles, one flight)", sub: "The falcon and its flock as a living symbol of the way Streak works.", pillars: [{ h: "The Path", p: "The falcon’s direct line." }, { h: "Unity", p: "The flock moving as one team." }, { h: "Precision", p: "The falcon’s focus." }, { h: "Rhythm", p: "The flock’s cadence." }, { h: "Symmetry", p: "Emphasis that holds the eye." }, { h: "Harmony", p: "Every element working together." }, { h: "Impact", p: "The mark left on arrival." }], close: "Streak sells precision, teamwork and impact. The identity proves that craft before a single project is shown." },
     rows: [
-      { t: 'text', h: 'Built on the client’s craft', p: 'Line, balance, rhythm, emphasis, harmony and unity — the principles Streak works with every day became the brand’s foundation.', img: 'st_003', alt: 'Chart of the elements and principles of interior design', contain: true },
-      { t: 'text', right: true, h: 'Seven principles, one flight', p: 'The Path: the falcon’s direct line. Unity: the flock moving as one team. Precision: the falcon’s focus. Rhythm: the flock’s cadence. Symmetry: emphasis that holds the eye. Harmony: every element working together. Impact: the mark left on arrival.', img: 'st_006', alt: 'A falcon in flight and a flock of birds mapped to the principles', contain: true },
-      { t: 'full', img: 'st_008', alt: 'Diagram linking the flock symbol to the principles', contain: true },
       { t: 'video', right: true, h: 'The idea in motion', p: 'From the first note on paper to the falcon’s flight and the flock’s mark left in the sand: the film tells the whole path, from idea to impact, in under thirty seconds.', video: 'films/streak_vertical.mp4', poster: 'stv_poster' },
       { t: 'full', natural: true, img: 'st2_booth', alt: 'A Streak exhibition booth with the line “One path from idea to impact” in Arabic', cap: 'One path, from idea to impact: the brand line lives on the stand itself.' },
       { t: 'full', natural: true, img: 'st2_sand', alt: 'The Streak flock embossed in sand' },
@@ -550,10 +875,8 @@ const CASES = [
     challenge: 'WEDX was seen as an executor: the team you call to build what someone else planned. To win bigger work from global brands and government, it had to be seen as the one who develops the event.',
     insight: 'Every client arrives from a different direction: a car launch, a bank conference, a national celebration. What they need is not another supplier. They need a bearing.',
     idea: 'A compass. Its four points became four values, and the X at its centre became the name: World Events Developers, a partner in success, not only a team that executes.',
+    concept: { title: "From executor to developer.", lead: "WEDX was seen as the team you call to build what someone else planned. Every client arrives from a different direction: a car launch, a bank conference, a national celebration. What they need is not another supplier. They need a bearing.", steps: [{ img: "wd_7", h: "The references", p: "360° consulting and three-dimensional axes." }, { img: "wd_5", h: "The compass", p: "Four points, four values, steering any client to their goals." }, { img: "wd_9", h: "The X", p: "Axes that point every way, reduced to one X with a compass inside it." }, { img: "wd_14", h: "The name", p: "World Events Developers: a partner in success, not only a team that executes." }], lab: "(Four points, four values)", sub: "The compass shows that WEDX can adapt to any client, whatever their sector, and steer them to their goals.", pillars: [{ h: "Innovation", p: "North." }, { h: "Efficiency", p: "East." }, { h: "Flexibility", p: "South." }, { h: "Direction", p: "West." }], close: "The new lockup is a strategic repositioning: it builds trust with current partners and opens bigger work through integrated solutions." },
     rows: [
-      { t: 'text', h: 'Four points, four values', p: 'The compass shows that WEDX can adapt to any client in the market, whatever their sector or business, and steer them to their goals. North is innovation, east is efficiency, south is flexibility, west is direction.', img: 'wd_5', alt: 'A compass with the four WEDX values in Arabic: innovation, efficiency, flexibility, direction' },
-      { t: 'pair', imgs: ['wd_7', 'wd_9'], alts: ['References: 360° consulting and three-dimensional axes', 'The WEDX X with the compass points N, E, S, W'], cap: 'Axes that point every way and 360° consulting, reduced to one X with a compass inside it.' },
-      { t: 'text', right: true, h: 'From executor to developer', p: 'The new lockup is a strategic repositioning: it builds trust with current partners and opens bigger work through integrated solutions. WEDX is redefined as a large developer of events and exhibitions, and a partner in success.', img: 'wd_14', alt: 'The WEDX X with World Events Developers on black' },
       { t: 'trio', imgs: ['wd_17', 'wd_18', 'wd_22'], alts: ['The WEDX diamond in magenta and red', 'The WEDX diamond in purple', 'The WEDX diamond in orange'], cap: 'One diamond, many moods: the mark takes on the colour of each kind of event.' },
       { t: 'full', img: 'wd_49', alt: 'A Honda exhibition stand with the WEDX mark' },
       { t: 'pair', imgs: ['wd_47', 'wd_53'], alts: ['WEDX campaign: A Moment of Creativity', 'WEDX campaign: A New Vision for the Future'] },
@@ -568,23 +891,125 @@ const CASES = [
       { t: 'full', img: 'wd_81', alt: 'A WEDX entrance gate at night' },
       { t: 'pair', imgs: ['wd_76', 'wd_79'], alts: ['A cap with the WEDX X', 'The WEDX app on a phone'] }
     ]
+  },
+  {
+    id: 'turn', name: 'Turn', short: 'derived from change itself',
+    line: 'An American logistics company moving goods by land, sea and air, bringing advanced technology into transport and shipping.',
+    market: 'USA', sector: 'Logistics: land, sea, air', derived: 'Change and rotation', role: 'Naming, strategy, identity',
+    thumbs: ['tn_plane_nose', 'tn_plane', 'tn_crane'], cardVideo: 'films/tn_motion_s.mp4', cardPoster: 'tnm_poster', hero: 'tn_logo_full', film: '', filmPoster: 'tn_logo_full',
+    challenge: 'A new American logistics company, set to change transport and shipping through technology, needed one name and one identity that could carry air, sea and land, and travel easily in an international market.',
+    insight: 'Logistics is continuous movement: a change of route, a change of mode, a transition from one point to the next. The brand had to be built on that motion and on the flexibility it demands.',
+    idea: 'Turn. One short word for change and rotation, the ability to adapt between air, sea and land, carried by a forward-turning arrow. The promise follows: Your turn to move the world.',
+    concept: { title: "Your turn to move the world.", lead: "Logistics is continuous movement: a change of route, a change of mode, a transition from one point to the next. The brand had to be built on that motion and on the flexibility it demands.", steps: [{ img: "tn_details", h: "The name", p: "One short word for change and rotation." }, { img: "tn_icon", h: "The arrow", p: "A forward-turning arrow carries the idea." }, { img: "tn_construct", h: "The construction", p: "The wordmark built on its construction grid." }, { img: "tn_posters", h: "The promise", p: "Your turn to move the world." }], lab: "(Why Turn)", sub: "Three meanings carried by one short word.", pillars: [{ h: "Flexibility and transformation", p: "The ability to adapt to variables, move between air, sea and land routes, and solve logistical challenges for clients." }, { h: "Direction and motion", p: "Precise management of directions and destinations, and the transition between points." }, { h: "Ease and simplicity", p: "Short and easy to remember, built for an international market and associated with strength and reliability." }], close: "One name and one identity that carry air, sea and land, and travel easily in an international market." },
+    rows: [
+      { t: 'clip', video: 'films/tn_motion.mp4', poster: 'tnm_poster', alt: 'The Turn logo in motion' },
+      { t: 'full', img: 'tn_values', alt: 'Turn values, mission and vision' },
+      { t: 'full', img: 'tn_blue', alt: 'Turn blue, #0457FD' },
+      { t: 'full', img: 'tn_bw', alt: 'Turn black and white' },
+      { t: 'full', img: 'tn_typeface', alt: 'The Turn typeface' },
+      { t: 'full', img: 'tn_type', alt: 'Turn typography: headings, titles and subtitles' },
+      { t: 'full', img: 'tn_app', alt: 'The Turn app icon and search interface' },
+      { t: 'full', natural: true, img: 'tn_stationery', alt: 'Turn stationery set' },
+      { t: 'full', natural: true, img: 'tn_folder', alt: 'A hand holding a Turn folder' },
+      { t: 'full', img: 'tn_jackets', alt: 'Turn jackets' },
+      { t: 'full', natural: true, img: 'tn_truck', alt: 'A Turn truck on blue' },
+      { t: 'duo', imgs: ['tn_sign', 'tn_crane'], r: [1.4107, 1.8333], alts: ['A Turn safety sign on a blue container', 'A Turn container lifted at a port'] },
+      { t: 'duo', imgs: ['tn_ship', 'tn_truck2'], r: [0.5625, 1.3333], alts: ['Turn on the hull of a container ship', 'A Turn container truck at a port'] },
+      { t: 'duo', imgs: ['tn_plane_nose', 'tn_plane'], r: [0.6667, 1.9108], alts: ['A Turn cargo plane being loaded', 'A Turn cargo plane in flight'] }
+    ]
+  },
+  {
+    id: 'grove', name: 'GROVE', short: 'derived from the pot and the scoop',
+    line: 'A cookware brand that designs and manufactures cooking supplies with new, strong and lightweight materials, built to enter the global market.',
+    market: 'Global', sector: 'Cookware and cooking supplies', derived: 'A deep pot and a scoop', role: 'Strategy, concept, identity',
+    thumbs: ['gv_01', 'gv_13', 'gv_22'], hero: 'gv_01', film: '', noFilm: true, filmPoster: 'gv_01',
+    challenge: 'A brand for manufacturing and selling cooking supplies, set to keep pace with technological and industrial development, use artificial intelligence and bring new materials into the industry, and enter the global market strongly.',
+    insight: 'Every brand in the category sells a product. The decisive moment is the touch point, where human behaviour meets the brand, leaves a good impression, leads to a purchase decision and then builds loyalty.',
+    idea: 'Draw the product into the letter. The G holds a deep pot and a scoop, tilted to the right for the speed of adapting to change. GROVE is more than just a brand.',
+    concept: { title: "Draw the product into the letter.", lead: "Every brand in the category sells a product. The decisive moment is the touch point, where human behaviour meets the brand, leaves a good impression, leads to a purchase decision and then builds loyalty.", steps: [{ img: "gv_02", h: "The story", p: "Brand core, positioning and personality." }, { img: "gv_04", h: "The touch point", p: "Where human behaviour meets the brand." }, { img: "gv_05", h: "The concept", p: "A deep pot and a scoop inside the G." }, { img: "gv_06", h: "The tilt", p: "Tilted to the right for the speed of adapting to change." }], lab: "(Values)", sub: "Four values behind a brand built for the global market.", pillars: [{ h: "Competition", p: "" }, { h: "Flexibility", p: "" }, { h: "Sustainability", p: "" }, { h: "Quality", p: "" }], close: "GROVE is more than just a brand." },
+    rows: [
+      { t: 'full', img: 'gv_03', alt: 'GROVE values: competition, flexibility, sustainability, quality' },
+      { t: 'full', img: 'gv_07', alt: 'GROVE typography: Century Gothic' },
+      { t: 'full', img: 'gv_08', alt: 'The GROVE logo on black, red and grey' },
+      { t: 'full', img: 'gv_09', alt: 'The GROVE colour palette' },
+      { t: 'full', img: 'gv_10', alt: 'A red GROVE banner on a classical facade' },
+      { t: 'full', img: 'gv_11', alt: 'A red banner: Is more than just a brand' },
+      { t: 'full', img: 'gv_12', alt: 'An illuminated red GROVE sign' },
+      { t: 'full', img: 'gv_13', alt: 'A GROVE exhibition stand' },
+      { t: 'full', img: 'gv_14', alt: 'A red GROVE Big Sale booklet' },
+      { t: 'full', img: 'gv_15', alt: 'A GROVE bag on caution tape' },
+      { t: 'full', img: 'gv_16', alt: 'A GROVE shipping package' },
+      { t: 'full', img: 'gv_17', alt: 'GROVE social screens' },
+      { t: 'full', img: 'gv_18', alt: 'A GROVE t-shirt' },
+      { t: 'full', img: 'gv_19', alt: 'A GROVE poster at a bus stop' },
+      { t: 'full', img: 'gv_20', alt: 'A GROVE poster on a building' },
+      { t: 'full', img: 'gv_21', alt: 'A GROVE poster in a metro station' },
+      { t: 'full', img: 'gv_22', alt: 'A GROVE digital billboard' },
+      { t: 'full', img: 'gv_23', alt: 'A clear GROVE business card' },
+      { t: 'full', img: 'gv_24', alt: 'A GROVE billboard under a bridge' },
+      { t: 'pair', imgs: ['gv_pan', 'gv_tools'], alts: ['A GROVE pan', 'GROVE kitchen tools'] },
+      { t: 'full', img: 'gv_copper', alt: 'The GROVE G in copper' }
+    ]
+  },
+  {
+    id: 'frontal', name: 'FRONTAL', short: 'derived from the facade itself',
+    line: 'A visual solutions company for buildings under construction and heritage restoration sites, turning temporary facades and hoardings into brand presence.',
+    market: 'GCC', sector: 'Construction and restoration coverings', derived: 'The facade and its scaffolding', role: 'Strategy, identity', nameNote: { word: 'FRONTAL', ar: 'فرونتال', origin: 'Latin: frons / frontis, the forehead, the front.', p: 'Its meaning is what comes from the front, directly: a frontal view. For a company that works on the faces of buildings, the name says where it stands, at the front, the first thing the public sees.' },
+    thumbs: ['fr_p11', 'fr_p31', 'fr_p18'], hero: 'fr_p11', film: 'films/frontal.mp4', filmPoster: 'frv_poster',
+    challenge: 'Construction sites and restoration works are wrapped in coverings that look temporary and say nothing. On heritage sites, the covering usually just hides the work, and the place disappears behind it.',
+    insight: 'The space around a project matters as much as the building itself. A facade under construction is not a gap in the city; it is the first moment the public meets the project.',
+    idea: 'Visual solutions beyond the surface. Frontal turns unfinished facades into a canvas: on new builds, presence for what comes next; on heritage sites, protection for the places that carry our history. We cover the work, not the story.',
+    concept: { frontal: true },
+    rows: [
+      { t: 'full', img: 'fr_p45', alt: 'Frontal: visual solutions beyond the surface' },
+      { t: 'full', img: 'fr_p23', alt: 'Giving buildings under construction a visual presence' },
+      { t: 'pair', portrait: true, imgs: ['fr_1_13', 'fr_1_15'], alts: ['More than coverage. A stronger tomorrow', 'Giving buildings under construction a visual presence'] },
+      { t: 'full', img: 'fr_p14', alt: 'The Frontal mark on a construction hoarding' },
+      { t: 'full', img: 'fr_p31', alt: 'A Frontal covering on a heritage fort: more than a build, a landmark' },
+      { t: 'full', img: 'fr_p30', alt: 'The Frontal name cut into a concrete site wall' },
+      { t: 'full', img: 'fr_p48', alt: 'A green Frontal hoarding on a city corner' },
+      { t: 'duo', imgs: ['fr_p21', 'fr_p22'], r: [1.776, 1.776], alts: ['A white Frontal wrap at the top of a tower under construction', 'A red and orange Frontal mesh on a tower'] },
+      { t: 'full', img: 'fr_p24', alt: 'A heritage gate printed on a Frontal covering: a new perspective for what comes next' },
+      { t: 'duo', imgs: ['fr_p25', 'fr_p26'], r: [1.776, 1.776], alts: ['A blue Frontal wrap on a curved facade', 'The Frontal mark lit behind a perforated screen'] },
+      { t: 'full', img: 'fr_p27', alt: 'A Frontal site hoarding with the pattern' },
+      { t: 'full', img: 'fr_p28', alt: 'Frontal coverings on white and green' },
+      { t: 'full', img: 'fr_p46', alt: 'A Frontal banner and the orange pattern' },
+      { t: 'trio', portrait: true, imgs: ['fr_1_22', 'fr_1_12', 'fr_1_21'], alts: ['Visual solutions beyond the surface, on a restoration site', 'Protecting the places that carry our history', 'CGI visualization'] },
+      { t: 'duo', imgs: ['fr_p19', 'fr_p20'], r: [1.7778, 1.7778], alts: ['A Frontal ring binder in its case', 'A Frontal hardcover detail'] },
+      { t: 'full', img: 'fr_p18', alt: 'A Frontal wrap on a building in London' },
+      { t: 'pair', portrait: true, imgs: ['fr_1_16', 'fr_1_18'], alts: ['A Frontal book cover', 'A Frontal banner on a building entrance'] },
+      { t: 'full', natural: true, img: 'fr_p12', alt: 'A Frontal presentation box' },
+      { t: 'pair', portrait: true, imgs: ['fr_1_19', 'fr_1_20'], alts: ['The facade is your canvas', 'A Frontal tote: preserving what matters'] },
+      { t: 'duo', imgs: ['fr_v10', 'fr_v02', 'fr_v03'], r: [0.6665, 0.6665, 0.6665], alts: ['A Frontal billboard over the city: visual solutions beyond the surface', 'A Frontal street poster: protecting the places that carry our history', 'A Frontal billboard under the sky'] },
+      { t: 'full', natural: true, img: 'fr_p15', alt: 'Frontal boxed editions' },
+      { t: 'duo', imgs: ['fr_p16', 'fr_p4'], r: [1.7778, 1.5], alts: ['A Frontal poster in a park: the facade is your canvas', 'A Frontal poster in a park: giving buildings under construction a visual presence'] },
+      { t: 'full', img: 'fr_p29', alt: 'A Frontal street poster: more than coverage' },
+      { t: 'full', img: 'fr_p47', alt: 'The Frontal Instagram profile' },
+      { t: 'full', natural: true, img: 'fr_p17', alt: 'A Frontal card holder in hand' }
+    ]
   }
 ];
 
+
+
+
 const LAYOUT = [
-  { id: 'coastra', big: true }, { id: 'haseen' }, { id: 'al-qusoor-al-hamra' },
-  { id: 'istidama' }, { id: 'tegrensee' }, { id: 'qomel', big: true },
-  { id: 'streak', half: true }, { id: 'wedx', half: true }
+  { id: 'coastra' }, { id: 'frontal' }, { id: 'haseen' }, { id: 'streak' }, { id: 'qomel' }, { id: 'turn' },
+  { id: 'al-qusoor-al-hamra' }, { id: 'istidama' }, { id: 'tegrensee' }, { id: 'wedx' }, { id: 'grove' }
 ];
+CASES.sort((a, b) => LAYOUT.findIndex((l) => l.id === a.id) - LAYOUT.findIndex((l) => l.id === b.id));
 
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = (n) => 'img/' + n + '.jpg';
+const srcset = (n) => (/^(gv|fr|wd)_/.test(n) || n === 'hs_visit') ? ' decoding="async"' : ' srcset="img/m/' + n + '.jpg 1280w, img/' + n + '.jpg 2400w" sizes="(max-width: 760px) 100vw, 100vw" decoding="async"';
+const CTA_URL = 'https://wa.me/201015171066?text=' + encodeURIComponent('Hi Mostafa, I’d like to book a free 15-min call about my brand.');
+const CTA_LABEL = 'Book a free 15-min call';
 const byId = Object.fromEntries(CASES.map((c) => [c.id, c]));
 
 function imgTag(n, alt, extra = '') {
-  return '<img src="' + src(n) + '" alt="' + esc(alt) + '" loading="lazy" ' + extra + '>';
+  return '<img src="' + src(n) + '"' + srcset(n) + ' alt="' + esc(alt) + '" loading="lazy" ' + extra + '>';
 }
 function fig(n, alt, contain) {
   return '<div class="fig' + (contain ? ' fig--contain' : '') + '">' + imgTag(n, alt) + '</div>';
@@ -596,12 +1021,31 @@ const SERVICES = [
   { n: '02', h: 'Visual Identity', lead: 'Turning that idea into a system people can see, use and remember.', img: 'st2_hall', alt: 'Streak banners and screen in an exhibition hall',
     items: ['Logo design', 'Colour palette', 'Typography', 'Photography and iconography', 'Website design', 'Business cards and stationery', 'Social media', 'Packaging', 'Branding and marketing collateral', 'Brand identity guidelines'] }
 ];
+const SERVICES_MORE = [
+  { n: '03', h: 'Consultation', lead: 'A clear outside view on your brand, your positioning or your next move.',
+    items: ['One-to-one sessions for young designers and strategists', 'Brand consultation for companies and founders', 'Advisory for government bodies and public initiatives'] },
+  { n: '04', h: 'Courses & workshops', lead: 'Brand strategy taught the way it is practised, from the market to the Big Idea.',
+    items: ['Brand strategy courses', 'Workshops for academies and schools, such as Mobtaker Academy and Shoair School', 'Private workshops for teams'] },
+  { n: '05', h: 'Team workflow partnership', lead: 'Working alongside companies to raise how their in-house branding and design teams think, brief and deliver.',
+    items: ['Reviewing the current workflow', 'A strategy-first way of briefing and reviewing work', 'Training and mentoring the team on live projects'] }
+];
+const FLOW = [
+  { h: 'A free 15-min call', p: 'We talk about the brand, the goal and the timing. You leave with a first honest read.' },
+  { h: 'Brief & discovery', p: 'Market, competitors, audience and business goals, gathered before any design.' },
+  { h: 'Strategy & Big Idea', p: 'Positioning, personality and one strong idea, presented with the reasoning behind it.' },
+  { h: 'Identity & rollout', p: 'The idea made visible across logo, system, packaging, spaces and guidelines.' }
+];
 function renderServices() {
-  main.innerHTML = '<section class="svc" aria-label="Services"><div class="svc__head grid3"><h2>Services</h2><p>One sequence, two disciplines. The strategy finds the idea; the identity makes it visible.</p></div><div class="svc__grid">' +
+  main.innerHTML = '<section class="svc" aria-label="Services"><div class="svc__head grid3"><h2>Services</h2><p>The strategy finds the idea; the identity makes it visible. Around them: consultation, teaching, and working with in-house teams.</p></div><div class="svc__grid">' +
     SERVICES.map((v) => '<article class="svc__item"><figure>' + '<img src="' + src(v.img) + '" alt="' + esc(v.alt) + '" loading="eager">' + '</figure>' +
       '<h3><span>' + v.n + '</span>' + esc(v.h) + '</h3><p class="svc__lead">' + esc(v.lead) + '</p>' +
       '<ul class="svc__list">' + v.items.map((it) => '<li>' + esc(it) + '</li>').join('') + '</ul></article>').join('') +
-    '</div></section>';
+    '</div><div class="svc__more">' +
+    SERVICES_MORE.map((v) => '<article class="svc__item"><h3><span>' + v.n + '</span>' + esc(v.h) + '</h3><p class="svc__lead">' + esc(v.lead) + '</p>' +
+      '<ul class="svc__list">' + v.items.map((it) => '<li>' + esc(it) + '</li>').join('') + '</ul></article>').join('') +
+    '</div><div class="svc__flow"><h3 class="cols__title">How a project works</h3><ol>' +
+    FLOW.map((f) => '<li><h4>' + esc(f.h) + '</h4><p>' + esc(f.p) + '</p></li>').join('') +
+    '</ol></div><div class="svc__end"><p>Not sure which one you need? Start with a call.</p><a class="btn" href="' + CTA_URL + '" target="_blank" rel="noopener">' + CTA_LABEL + '</a></div></section>';
   wireCards();
 }
 const STRATEGIES = [
@@ -895,22 +1339,151 @@ function fitBig() {
 }
 window.addEventListener('resize', fitBig);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBig);
+const REEL = { src: 'films/reel.mp4', srcM: 'films/reel_m.mp4', poster: 'img/reel_poster.jpg', clip: 1.8,
+  ids: ['coastra', 'frontal', 'haseen', 'streak', 'qomel', 'turn', 'al-qusoor-al-hamra', 'istidama', 'tegrensee', 'wedx', 'grove'] };
+function reelHTML() {
+  const c = byId[REEL.ids[0]];
+  const v = matchMedia('(max-width: 760px)').matches ? REEL.srcM : REEL.src;
+  return '<a class="reel" id="reel" href="#' + c.id + '" data-label="' + esc(c.name + ' · View case +') + '" aria-label="Showreel of selected work">' +
+    '<video muted loop playsinline preload="auto"' + (still ? '' : ' autoplay') + ' poster="' + REEL.poster + '" src="' + v + '"></video>' +
+    '<span class="reel__cap"><span class="reel__name">' + esc(c.name) + ' <span>— ' + esc(c.short) + '</span></span><span class="reel__num">01 / ' + String(REEL.ids.length).padStart(2, '0') + '</span></span>' +
+    '<span class="reel__bar">' + REEL.ids.map(() => '<i><b></b></i>').join('') + '</span></a>';
+}
+let reelRaf = 0;
+function wireReel() {
+  cancelAnimationFrame(reelRaf);
+  const a = document.getElementById('reel'); if (!a) return;
+  const v = a.querySelector('video'), name = a.querySelector('.reel__name'), num = a.querySelector('.reel__num'), bars = [...a.querySelectorAll('.reel__bar i')];
+  let cur = -1, hover = false;
+  a.addEventListener('mouseenter', () => { hover = true; });
+  a.addEventListener('mouseleave', () => { hover = false; });
+  const tick = () => {
+    if (!document.body.contains(a)) return;
+    const t = v.currentTime || 0;
+    const k = Math.min(REEL.ids.length - 1, Math.floor(t / REEL.clip));
+    if (k !== cur) {
+      cur = k; const c = byId[REEL.ids[k]];
+      a.href = '#' + c.id; a.dataset.label = c.name + ' · View case +';
+      name.innerHTML = esc(c.name) + ' <span>— ' + esc(c.short) + '</span>';
+      num.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(REEL.ids.length).padStart(2, '0');
+      bars.forEach((b, j) => { b.classList.toggle('is-done', j < k); if (j !== k) b.firstChild.style.width = ''; });
+      if (hover && fine) cursor.textContent = a.dataset.label;
+    }
+    bars[k].firstChild.style.width = Math.min(100, ((t - k * REEL.clip) / REEL.clip) * 100).toFixed(1) + '%';
+    reelRaf = requestAnimationFrame(tick);
+  };
+  reelRaf = requestAnimationFrame(tick);
+}
+const MH_LOGOS = [['coastra', 1], ['frontal', .78], ['haseen', 1], ['streak', .42], ['qomel', .72], ['turn', .62], ['al-qusoor-al-hamra', 1], ['istidama', .82], ['tegrensee', .82], ['wedx', .8], ['grove', .62]];
+function heroHTML() {
+  return '<section class="mh mh--foot" id="mh" aria-label="Work with Mostafa Ibrahime">' +
+    '<picture><source media="(max-width: 760px)" srcset="img/m/hero_wide.jpg"><img class="mh__img" src="img/hero_wide.jpg" alt="Mostafa Ibrahime" loading="lazy" decoding="async"></picture>' +
+    '<div class="mh__role"><svg class="mh__arrow" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 8v11H8"></path></svg><p class="mh__lab">Independent Brand Strategist</p><p class="mh__big">Every brand already has its idea. Let’s find yours.</p><div class="intro__act"><a class="btn" id="footCta" href="#" target="_blank" rel="noopener">Book a free 15-min call</a><a class="btn btn--line" href="mailto:mostafaibrahime110@gmail.com">Email me</a></div></div>' +
+    '<div class="mh__name"><div class="mh__track">' + [0, 1, 2].map((r) => '<div class="mh__grp"' + (r ? ' aria-hidden="true"' : '') + '>' + MH_LOGOS.map((l) => '<a href="#' + l[0] + '" tabindex="' + (r ? '-1' : '0') + '"><img src="img/logos/' + (l[0] === 'al-qusoor-al-hamra' ? 'qusoor' : l[0]) + '.png" alt="' + (r ? '' : esc(byId[l[0]].name)) + '" style="--s:' + l[1] + '" loading="eager" decoding="async"></a>').join('') + '</div>').join('') + '</div></div>' +
+  '</section>';
+}
+let mhRaf = 0, mhDir = 1;
+function wireHero() {
+  cancelAnimationFrame(mhRaf);
+  const h = document.getElementById('mh'); if (!h || still) return;
+  const track = h.querySelector('.mh__track'); let x = 0, last = performance.now(), vis = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(h); else vis = true;
+  const step = (now) => {
+    if (!document.body.contains(h)) return;
+    const dt = Math.min(64, now - last); last = now;
+    if (!vis) { mhRaf = requestAnimationFrame(step); return; }
+    const w = track.firstChild.getBoundingClientRect().width;
+    x -= mhDir * dt * 0.075;
+    if (x <= -w) x += w; if (x > 0) x -= w;
+    track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    mhRaf = requestAnimationFrame(step);
+  };
+  mhRaf = requestAnimationFrame(step);
+}
+function hdrState() {
+  const y = window.scrollY, mh = document.querySelector('main .mh');
+  const over = !!mh && y < mh.offsetHeight - 70;
+  $('#hdr').classList.toggle('is-onhero', over);
+  $('#hdr').classList.toggle('is-solid', !over && (y > 40 || !!document.querySelector('main .hero')));
+}
 function renderWork() {
   const cards = LAYOUT.map((l, i) => {
     const c = byId[l.id];
-    const pos = l.big ? (i < 3 ? ' pos-a' : ' pos-b') : '';
-    const imgs = c.thumbs.map((t, k) => '<img src="' + src(t) + '" alt="' + (k === 0 ? esc(c.name + ' identity') : '') + '"' + (k === 0 ? ' class="is-on"' : '') + ' loading="' + (i < 3 ? 'eager' : 'lazy') + '">').join('');
-    return '<a class="card' + (l.big ? ' card--big' : '') + (l.wide ? ' card--wide' : '') + (l.half ? ' card--half' : '') + pos + '" href="#' + c.id + '" data-label="' + esc(c.name + ' — ' + c.short + ' · View case +') + '">' +
-      '<span class="media">' + imgs + '</span>' +
-      '<span class="card__cap">' + esc(c.name) + '<span>' + esc(c.short.charAt(0).toUpperCase() + c.short.slice(1)) + '</span></span></a>';
+    const imgs = c.thumbs.map((t, k) => '<img src="' + src(t) + '"' + srcset(t).replace('60vw', '50vw') + ' alt="' + (k === 0 ? esc(c.name + ' identity') : '') + '"' + (k === 0 ? ' class="is-on"' : '') + ' loading="' + (i < 2 ? 'eager' : 'lazy') + '">').join('');
+    return '<a class="pcard" href="#' + c.id + '">' +
+      '<span class="media' + (c.cardVideo ? ' media--video' : '') + '">' + (c.cardVideo ? '<video autoplay muted loop playsinline preload="metadata" poster="' + src(c.cardPoster) + '" src="' + esc(c.cardVideo) + '" aria-label="' + esc(c.name + ' logo in motion') + '"></video>' : imgs) + '<span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></span></span>' +
+      '<span class="pcard__cap"><span><span class="pcard__name">' + esc(c.name) + '</span><span class="pcard__short">' + esc(c.short.charAt(0).toUpperCase() + c.short.slice(1)) + '</span></span><span class="pcard__sector">(' + esc(c.sector) + ')</span></span></a>';
   }).join('');
   main.innerHTML =
-    '<section class="intro grid3"><h1 class="intro__big">THE BIG IDEAS</h1></section>' +
-    '<section class="work" aria-label="Selected work">' + cards + '</section>';
+    '<section class="intro grid3"><h1 class="intro__big">THE BIG IDEAS</h1>' + reelHTML() + '</section>' +
+    '<section class="sw" aria-label="Selected work"><div class="sw__head"><h2 class="sw__title">SELECTED<br>WORK</h2>' +
+      '<div class="sw__side"><p class="intro__pos">Mostafa Ibrahime, brand strategist. I find the idea a brand already holds, then build the identity that proves it, for brands across the GCC, Egypt, Europe, Australia and the USA.</p>' +
+      '<div class="intro__act"><a class="btn" href="' + CTA_URL + '" target="_blank" rel="noopener">' + CTA_LABEL + '</a><a class="btn btn--ghost" href="#mind">See how I think</a></div></div></div>' +
+    '<div class="sw__grid">' + cards + '</div></section>';
   fitBig();
   wireCards();
+  wireReel();
 }
 
+let autoIO = null;
+function wireAutoVids() {
+  const vids = document.querySelectorAll('video[data-auto]'); if (!vids.length) return;
+  if (autoIO) autoIO.disconnect();
+  if (!('IntersectionObserver' in window)) { vids.forEach((v) => v.play().catch(() => {})); return; }
+  autoIO = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !document.body.classList.contains('is-reading')) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px 0px' });
+  vids.forEach((v) => autoIO.observe(v));
+}
+const FR_MARK = 'data:image/png;base64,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';
+function frIcon(k) {
+  const L = (x, y1, y2, w) => '<rect x="' + x + '" y="' + y1 + '" width="' + (w || 3) + '" height="' + (y2 - y1) + '"/>';
+  let b = '';
+  if (k === 'line') b = L(48.5, 14, 86, 3);
+  if (k === 'rep') for (let i = 0; i < 11; i++) b += L(19 + i * 6, 14, 86);
+  if (k === 'cross') { for (let i = 0; i < 9; i++) b += L(25 + i * 6, 18, 82); b += '<g transform="rotate(45 50 50)">'; for (let i = 0; i < 9; i++) b += L(25 + i * 6, 18, 82); b += '</g>'; }
+  if (k === 'unity') { b = '<clipPath id="frHex"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30"/></clipPath><g clip-path="url(#frHex)">'; for (let i = 0; i < 12; i++) b += L(15 + i * 6, 0, 100); b += '</g><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="currentColor" stroke-width="1.4"/>'; }
+  if (k === 'cover') for (let i = 0; i < 11; i++) { const d = Math.abs(i - 5); b += L(17 + i * 6.2, 50 - (10 + d * 6.5), 50 + (10 + d * 6.5), 4); }
+  if (k === 'create') for (let i = 0; i < 10; i++) { const o = (i % 3) * 3 - 3; b += L(20 + i * 6.4, 14, 46 + i * 2) + L(20 + i * 6.4 + o, 50 + i * 2, 86); }
+  if (k === 'mark') return '<span class="frc__mark" style="--m:url(' + FR_MARK + ')"></span>';
+  return '<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">' + b + '</svg>';
+}
+function conceptHTML(c) {
+  let k = c.concept; if (!k) return '';
+  if (k.frontal) k = FR_CONCEPT;
+  const tile = (x, small) => '<div class="frc__ico' + (small ? ' frc__ico--s' : '') + (x.img ? ' frc__ico--img' : '') + '">' + (x.ico ? frIcon(x.ico) : x.img ? '<img src="' + src(x.img) + '" alt="" loading="lazy" decoding="async">' : '') + '</div>';
+  const n = k.steps.length;
+  return '<section class="frc" aria-label="Concept">' +
+    '<div class="frc__head"><p class="frc__lab">(Concept)</p><div><h3 class="frc__title">' + esc(k.title) + '</h3><p class="frc__lead">' + esc(k.lead) + '</p></div></div>' +
+    '<ol class="frc__steps" style="--n:' + n + '">' + k.steps.map((t, i) => '<li>' + tile(t) + '<p class="frc__n">0' + (i + 1) + '</p><h4>' + esc(t.h) + '</h4><p>' + esc(t.p) + '</p></li>').join('') + '</ol>' +
+    (k.pillars ? '<div class="frc__ph"><p class="frc__lab">' + esc(k.lab || '(Pillars)') + '</p><p class="frc__sub">' + esc(k.sub) + '</p></div>' +
+      '<div class="frc__grid">' + k.pillars.map((t, i) => '<article>' + (t.ico || t.img ? tile(t, true) : '<p class="frc__n">0' + (i + 1) + '</p>') + '<h4>' + esc(t.h) + '</h4>' + (t.p ? '<p>' + esc(t.p) + '</p>' : '') + '</article>').join('') + '</div>' : '') +
+    '<p class="frc__close">' + esc(k.close) + '</p>' +
+  '</section>';
+}
+const FR_CONCEPT = {
+  title: 'From a single line to a landmark.',
+  lead: 'Every idea starts in the mind as something abstract, then looks for a way to become real. For Frontal, the first translation is the simplest element there is: a straight line. The idea does not stop there. Repeated, organised and set in new relationships, the lines begin to cross and move, until they become one geometric whole with its own direction and negative space.',
+  steps: [{ ico: 'line', h: 'A line', p: 'The simplest visual element: the first translation of an abstract idea.' }, { ico: 'rep', h: 'Repetition', p: 'Repeated and ordered, the line becomes rhythm.' }, { ico: 'cross', h: 'Movement', p: 'Lines cross, cut and move, and the composition finds its character.' }, { ico: 'mark', h: 'The mark', p: 'Everything gathers into one icon: simple to read, carrying the whole journey.' }],
+  lab: '(Pillars)', sub: 'Six principles that do not work apart. Together they form one system, from the simplest line to a full composition with Frontal’s character.',
+  pillars: [{ ico: 'unity', h: 'Unity', p: 'Separate lines come together as one visual entity, as Frontal brings different disciplines and services into one coherent experience.' }, { ico: 'rep', h: 'Repetition', p: 'The line, repeated as the base element, builds an ordered rhythm that grows into a visual language ready to extend and apply.' }, { ico: 'cover', h: 'Coverage', p: 'Extended and repeated, the elements show Frontal’s reach: one complete presence across every surface and touch point of a project.' }, { ico: 'create', h: 'Creativity', p: 'Cuts, movement, overlaps and shifting relationships turn a simple line into a distinctive form: creativity inside a disciplined system.' }, { ico: 'mark', h: 'Frontal', p: 'The vertical composition stands with a clear forward direction, translating the name: a strong presence at the front of the scene.' }, { ico: 'cross', h: 'Wrap', p: 'The lines never stay still. They cut, overlap and transform, tracing the idea’s journey from a simple start to a complete visual solution.' }],
+  close: 'The mark does not try to illustrate the services literally. It embodies their essence: developing an idea, refining it, and turning it into an integrated visual solution that can extend anywhere. As every idea starts with a line, Frontal starts from a simple point and grows into a presence that leaves a mark wherever it goes.'
+};
+function mqHTML(name, tag) {
+  const unit = '<span class="mq__u">' + esc(name) + '<span class="mq__mark b3d" aria-hidden="true"><i style="--z:0"></i><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><i style="--z:11"></i><i style="--z:12"></i><i style="--z:13"></i><i style="--z:14"></i><i style="--z:15"></i><i style="--z:16"></i><i style="--z:17"></i></span></span>';
+  const half = '<span class="mq__half">' + unit + unit + unit + unit + '</span>';
+  return '<' + tag + ' class="mq" aria-label="' + esc(name) + '"><span class="mq__track" aria-hidden="true">' + half + half + '</span></' + tag + '>';
+}
+let cbarIO = null;
+function wireCaseBar() {
+  const bar = document.getElementById('cbar'); if (!bar) return;
+  $('#cbarIdea').addEventListener('click', () => document.getElementById('bigIdea').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }));
+  bar.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    bar.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('is-on', x === b));
+    document.body.classList.toggle('is-reading', b.dataset.v === 'reading');
+    document.querySelectorAll('.case video').forEach((v) => { if (b.dataset.v === 'reading') v.pause(); });
+  }));
+  if (cbarIO) cbarIO.disconnect();
+  if ('IntersectionObserver' in window) { cbarIO = new IntersectionObserver((e) => bar.classList.toggle('is-off', e[0].isIntersecting)); cbarIO.observe($('#contact')); }
+}
 function renderCase(c) {
   const i = CASES.indexOf(c);
   const next = CASES[(i + 1) % CASES.length];
@@ -919,34 +1492,48 @@ function renderCase(c) {
     if (r.t === 'video' && r.wide) return '<div class="row row--full row--wfilm"><div class="row__text"><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div>' +
       '<div class="film__frame"><video preload="none" playsinline poster="' + src(r.poster) + '" src="' + esc(r.video) + '"></video>' +
       '<button type="button" class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E0E0D"></circle><path d="M10 8l6 4-6 4z" fill="#145CD1"></path></svg>Play film</button></div></div>';
+    if (r.t === 'clip') return '<div class="row row--full"><figure class="fig fig--clip' + (r.narrow ? ' fig--narrow' : '') + '"><video muted loop playsinline preload="none" data-auto poster="' + src(r.poster) + '" src="' + esc(r.video) + '" aria-label="' + esc(r.alt || '') + '"></video></figure></div>';
+    if (r.t === 'duo') return '<div class="row row--duo">' + r.imgs.map((n, k) => '<figure class="fig fig--duo" style="flex:' + r.r[k] + ' 1 0;aspect-ratio:' + r.r[k] + '">' + imgTag(n, r.alts[k], 'loading="lazy"') + '</figure>').join('') + '</div>';
+    if (r.t === 'reels') return '<div class="row row--reels"><div class="row__text"><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div>' +
+      r.videos.map((v, k) => '<div class="reel9"><video muted loop playsinline preload="none" data-auto poster="' + src(r.posters[k]) + '" src="' + esc(v) + '" aria-label="' + esc(r.h) + '"></video></div>').join('') + '</div>';
+    if (r.t === 'video' && r.loop) return '<div class="row row--video' + (r.right ? ' is-right' : '') + '"><div class="row__text"><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div>' +
+      '<div class="film__frame film__frame--loop"><video autoplay muted loop playsinline preload="metadata" poster="' + src(r.poster) + '" src="' + esc(r.video) + '" aria-label="' + esc(r.h) + '"></video></div></div>';
     if (r.t === 'video') return '<div class="row row--video' + (r.right ? ' is-right' : '') + '"><div class="row__text"><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div>' +
       '<div class="film__frame film__frame--tall"><video preload="none" playsinline poster="' + src(r.poster) + '" src="' + esc(r.video) + '"></video>' +
       '<button type="button" class="film__play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E0E0D"></circle><path d="M10 8l6 4-6 4z" fill="#145CD1"></path></svg>Play film</button></div></div>';
     if (r.t === 'cols') return '<div class="row row--cols"><h3 class="cols__title">' + esc(r.h) + '</h3><div class="cols" style="--n:' + r.items.length + '">' + r.items.map((it) => '<div class="cols__item"><h4>' + esc(it.h) + '</h4><p>' + esc(it.p) + '</p></div>').join('') + '</div></div>';
-    if (r.t === 'trio') return '<div class="row row--trio">' + r.imgs.map((n, k) => fig(n, r.alts[k], r.contain)).join('') + (r.cap ? '<p class="cap">' + esc(r.cap) + '</p>' : '') + '</div>';
+    if (r.t === 'trio') return '<div class="row row--trio' + (r.portrait ? ' row--portrait' : '') + '">' + r.imgs.map((n, k) => fig(n, r.alts[k], r.contain)).join('') + (r.cap ? '<p class="cap">' + esc(r.cap) + '</p>' : '') + '</div>';
     if (r.t === 'tall') return '<div class="row row--tall"><div class="row__text"><h3>' + esc(r.h) + '</h3><p>' + esc(r.p) + '</p></div>' + r.imgs.map((n, k) => fig(n, r.alts[k], r.contain)).join('') + '</div>';
     if (r.t === 'full') return '<div class="row row--full' + (r.natural ? ' is-natural' : '') + '">' + fig(r.img, r.alt, r.contain) + (r.cap ? '<p class="cap">' + esc(r.cap) + '</p>' : '') + '</div>';
-    return '<div class="row row--pair">' + r.imgs.map((n, k) => fig(n, r.alts[k], r.contain)).join('') + (r.cap ? '<p class="cap">' + esc(r.cap) + '</p>' : '') + '</div>';
+    return '<div class="row row--pair' + (r.portrait ? ' row--portrait' : '') + '">' + r.imgs.map((n, k) => fig(n, r.alts[k], r.contain)).join('') + (r.cap ? '<p class="cap">' + esc(r.cap) + '</p>' : '') + '</div>';
   }).join('');
+  const prev = CASES[(i - 1 + CASES.length) % CASES.length];
+  const side = c.sideImg || c.thumbs.find((t) => t !== c.hero) || c.thumbs[0];
+  const det = [['Sector', c.sector], ['Market', c.market], ['Derived from', c.derived], ['My role', c.role]].concat(c.credit ? [['Credit', c.credit]] : []);
   main.innerHTML =
-    '<div class="hero">' + (c.heroVideo ? '<video autoplay muted loop playsinline preload="auto" poster="' + src(c.hero) + '" src="' + esc(c.heroVideo) + '" aria-label="' + esc(c.name + ' — hero film') + '"></video>' : imgTag(c.hero, c.name + ' — hero image', 'loading="eager"')) + '</div>' +
-    '<section class="chead grid3"><p class="chead__num">Case ' + String(i + 1).padStart(2, '0') + ' / ' + String(CASES.length).padStart(2, '0') + '</p>' +
-    '<h1>' + esc(c.name) + '</h1><p class="chead__line">' + esc(c.line) + '</p></section>' +
-    '<section class="story grid3">' +
-      '<div><h2>Challenge</h2><p>' + esc(c.challenge) + '</p></div>' +
-      '<div><h2>Insight</h2><p>' + esc(c.insight) + '</p></div>' +
-      '<div class="is-idea"><h2>Big idea</h2><p>' + esc(c.idea) + '</p></div>' +
-      '<dl class="meta meta--wide">' +
-        '<div><dt>Market</dt><dd>' + esc(c.market) + '</dd></div>' +
-        '<div><dt>Sector</dt><dd>' + esc(c.sector) + '</dd></div>' +
-        '<div><dt>Derived from</dt><dd>' + esc(c.derived) + '</dd></div>' +
-        '<div><dt>My role</dt><dd>' + esc(c.role) + '</dd></div>' +
-      '</dl></section>' +
+    '<div class="case">' + mqHTML(c.name, 'h1') +
+    '<section class="cintro"><div class="cintro__text"><p class="cintro__lead">' + esc(c.line) + '</p>' +
+      '<dl class="cintro__meta"><div><dt>Case</dt><dd>' + String(i + 1).padStart(2, '0') + ' / ' + String(CASES.length).padStart(2, '0') + '</dd></div><div><dt>Sector</dt><dd>' + esc(c.sector) + '</dd></div><div><dt>Market</dt><dd>' + esc(c.market) + '</dd></div></dl></div>' +
+      '<figure class="cintro__img' + (c.sideImg ? ' cintro__img--tall' : '') + '">' + imgTag(side, c.sideAlt || (c.name + ' identity'), 'loading="eager"') + '</figure></section>' +
+    '<div class="chero">' + (c.heroVideo ? '<video autoplay muted loop playsinline preload="auto" poster="' + src(c.hero) + '" src="' + esc(c.heroVideo) + '" aria-label="' + esc(c.name + ' — hero film') + '"></video>' : imgTag(c.hero, c.name + ' — hero image', 'loading="eager"')) + '</div>' +
+    '<section class="chap"><p class="chap__lab"><span>(01)</span>Challenge</p><div class="chap__body"><p>' + esc(c.challenge) + '</p></div></section>' +
+    '<section class="chap"><p class="chap__lab"><span>(02)</span>Insight</p><div class="chap__body"><p>' + esc(c.insight) + '</p></div></section>' +
+    '<section class="chap is-idea" id="bigIdea"><p class="chap__lab"><span>(03)</span>The Big Idea</p><div class="chap__body"><p>' + esc(c.idea) + '</p></div></section>' +
+    (c.nameNote ? '<section class="chap chap--name"><p class="chap__lab"><span>(04)</span>The name</p><div class="chap__body"><p class="nm__word">' + esc(c.nameNote.word) + '<span lang="ar" dir="rtl">' + esc(c.nameNote.ar) + '</span></p><p class="nm__origin">' + esc(c.nameNote.origin) + '</p><p>' + esc(c.nameNote.p) + '</p></div></section>' : '') +
+    (c.roleNote ? '<section class="chap chap--role"><p class="chap__lab"><span>(04)</span>My role</p><div class="chap__body"><p>' + esc(c.roleNote) + '</p></div></section>' : '') +
+    '<section class="chap chap--det"><p class="chap__lab"><span>(Details)</span></p><dl class="det">' + det.map((d) => '<div><dt>' + d[0] + '</dt><dd>' + esc(d[1]) + '</dd></div>').join('') + '</dl></section>' +
+    conceptHTML(c) +
     renderFilm(c) +
     '<section class="rows">' + rows + '</section>' +
     '<p class="outro">' + esc(c.role.charAt(0).toUpperCase() + c.role.slice(1)) + ' by Mostafa Ibrahime, from analysis to rollout.' + (c.credit ? ' ' + esc(c.credit) : '') + '</p>' +
-    '<a class="next" href="#' + next.id + '" data-label="' + esc(next.name + ' · View case +') + '">' + imgTag(next.hero, 'Next case: ' + next.name) +
-    '<span class="next__label"><span>Next case</span>' + esc(next.name) + '</span></a>';
+    '<section class="cnext"><div class="cnext__nav"><a href="#' + prev.id + '">← Previous</a><span>Next case</span><a href="#' + next.id + '">Next →</a></div>' +
+      '<a class="cnext__mq" href="#' + next.id + '" aria-label="Next case: ' + esc(next.name) + '">' + mqHTML(next.name, 'span') + '</a></section>' +
+    '<div class="cbar" id="cbar"><button type="button" class="cbar__idea" id="cbarIdea">The Big Idea<i>+</i></button>' +
+      '<div class="cbar__view" role="group" aria-label="View"><button type="button" class="is-on" data-v="visual">Visual view</button><button type="button" data-v="reading">Reading view</button></div></div>' +
+    '</div>';
+  document.body.classList.remove('is-reading');
+  wireCaseBar();
+  wireAutoVids();
   wireCards();
   wireFilm();
 }
@@ -954,7 +1541,8 @@ function renderCase(c) {
 /* Brand film: set a case's `film` to a file such as 'films/coastra.mp4' to switch the placeholder to a player. */
 function renderFilm(c) {
   const poster = src(c.filmPoster || c.hero);
-  if (!c.film && c.rows.some((r) => r.t === 'video')) return '';
+  if (c.noFilm) return '';
+  if (!c.film && c.rows.some((r) => r.t === 'video' || r.t === 'clip' || r.t === 'reels')) return '';
   if (c.film) {
     return '<section class="film" aria-label="' + esc(c.name) + ' brand film">' +
       '<div class="film__head"><h2>Brand film</h2><span>' + esc(c.name) + '</span></div>' +
@@ -981,6 +1569,26 @@ function wireFilm() {
   });
 }
 
+const BTS = [
+  { img: 'hs_visit', cap: 'At Dar Al-Ifta, during the Haseen project.' },
+  { img: 'bts_07', cap: 'Drawing the Q by hand, again and again, before anything goes digital.' },
+  { img: 'bts_02', cap: 'Narrowing the Qomel palette down on the colour wheel.' },
+  { img: 'bts_08', cap: 'Arabic calligraphy studies on the desk, Streak on the second screen.' },
+  { img: 'bts_01', cap: 'Somewhere between the brief and the idea.' },
+  { img: 'bts_03', cap: 'Checking the Qomel wordmark against its construction grid.' },
+  { video: 'films/bts_streak.mp4', poster: 'bts_v_poster', cap: 'Sketching Streak in the notebook, the wordmark on screen.' },
+  { img: 'bts_04', cap: 'Long hours at the screen, sketches never far from the keyboard.' },
+  { img: 'bts_05', cap: 'Reviewing the Qomel wordmark on screen, sketches on the table.' },
+  { img: 'bts_06', cap: 'Going through a book of marks before the first sketch.' },
+  { img: 'bts_09', cap: 'A Streak working session: notes, references and the wordmark on screen.' }
+];
+function btsHTML() {
+  return '<section class="bts" aria-label="Behind the work"><div class="bts__head"><h2>Behind the work</h2><p>How the ideas actually get made: research, sketches, long hours, and the people in the room.</p></div><div class="bts__wall">' +
+    BTS.map((b) => '<figure class="bts__item">' + (b.video
+      ? '<video muted loop playsinline autoplay preload="metadata" poster="' + src(b.poster) + '" src="' + b.video + '"></video>'
+      : '<img src="' + src(b.img) + '" srcset="img/m/' + b.img + '.jpg 1280w, img/' + b.img + '.jpg 1600w" sizes="(max-width: 760px) 50vw, 33vw" alt="' + esc(b.cap) + '" loading="lazy" decoding="async">') +
+      '<figcaption>' + esc(b.cap) + '</figcaption></figure>').join('') + '</div></section>';
+}
 function renderAbout() {
   main.innerHTML =
     '<section class="about grid3">' +
@@ -991,6 +1599,7 @@ function renderAbout() {
       '<li>Brand Strategy workshops, Mobtaker Academy</li><li>Brand Strategy workshops, Shoair School</li>' +
       '<li>Brands live in the GCC, Egypt, Germany, Australia, the USA, Sweden and Spain</li></ul></div>' +
     '</section>';
+  main.insertAdjacentHTML('beforeend', btsHTML());
   wireCards();
 }
 
@@ -1006,6 +1615,8 @@ function route() {
   else if (byId[h]) { renderCase(byId[h]); page.textContent = byId[h].name; document.title = byId[h].name + ' — Mostafa Ibrahime'; }
   else { renderWork(); page.textContent = 'Work'; document.title = 'Mostafa Ibrahime — Brand Strategist'; }
   window.scrollTo(0, 0);
+  if (!document.querySelector('.case')) document.body.classList.remove('is-reading');
+  hdrState();
   hideCursor();
 }
 window.addEventListener('hashchange', route);
@@ -1016,6 +1627,8 @@ let lastY = 0;
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   $('#hdr').classList.toggle('is-hidden', y > lastY && y > 120);
+  hdrState();
+  if (y !== lastY) { mhDir = y > lastY ? 1 : -1; const mh = document.getElementById('mh'); if (mh) mh.classList.toggle('is-up', mhDir < 0); }
   lastY = y;
 }, { passive: true });
 
@@ -1030,9 +1643,9 @@ if (fine) {
 }
 function wireCards() {
   if (!fine) return;
-  document.querySelectorAll('[data-label]').forEach((el) => {
+  document.querySelectorAll('[data-label], .pcard').forEach((el) => {
     el.addEventListener('mouseenter', () => {
-      cursor.textContent = el.dataset.label; cursor.classList.add('is-on');
+      if (el.dataset.label) { cursor.textContent = el.dataset.label; cursor.classList.add('is-on'); }
       const imgs = [...el.querySelectorAll('.media img')];
       if (imgs.length > 1 && !still) {
         let k = 0;
@@ -1046,6 +1659,8 @@ function wireCards() {
     });
   });
 }
+$('#footHero').outerHTML = heroHTML(); wireHero();
+$('#hdrCta').href = CTA_URL; $('#footCta').href = CTA_URL;
 route();
 </script>
 </body>
