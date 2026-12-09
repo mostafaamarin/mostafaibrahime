@@ -37,5 +37,5 @@ for r in urls:
 L.append('</urlset>')
 open(os.path.join(root,'sitemap.xml'),'w').write('\n'.join(L)+'\n')
 open(os.path.join(root,'robots.txt'),'w').write('User-agent: *\nAllow: /\n\nSitemap: https://mostafaibrahime.com/sitemap.xml\n')
-json.dump({"cleanUrls":True,"trailingSlash":False,"rewrites":[{"source":"/((?!img/|films/|fonts/)[^.]*)","destination":"/index.html"}]},open(os.path.join(root,'vercel.json'),'w'),indent=2)
+json.dump({"cleanUrls":True,"trailingSlash":False,"rewrites":[{"source":"/ar/:path*","destination":"/ar.html"},{"source":"/:path*","destination":"/index.html"}]},open(os.path.join(root,'vercel.json'),'w'),indent=2)
 print('pages',len(urls))

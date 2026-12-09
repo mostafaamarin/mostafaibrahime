@@ -3,7 +3,11 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!img/|films/|fonts/)[^.]*)",
+      "source": "/ar/:path*",
+      "destination": "/ar.html"
+    },
+    {
+      "source": "/:path*",
       "destination": "/index.html"
     }
   ]
