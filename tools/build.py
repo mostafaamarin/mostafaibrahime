@@ -38,4 +38,7 @@ L.append('</urlset>')
 open(os.path.join(root,'sitemap.xml'),'w').write('\n'.join(L)+'\n')
 open(os.path.join(root,'robots.txt'),'w').write('User-agent: *\nAllow: /\n\nSitemap: https://mostafaibrahime.com/sitemap.xml\n')
 json.dump({"cleanUrls":True,"trailingSlash":False,"rewrites":[{"source":"/ar/:path*","destination":"/ar.html"},{"source":"/:path*","destination":"/index.html"}]},open(os.path.join(root,'vercel.json'),'w'),indent=2)
+import shutil
+for n in ('about','services'):
+    shutil.copy(os.path.join(root,'index.html'),os.path.join(root,n+'.html')); shutil.copy(os.path.join(root,'ar.html'),os.path.join(root,'ar',n+'.html'))
 print('pages',len(urls))
