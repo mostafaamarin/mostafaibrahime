@@ -1549,7 +1549,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = (n) => 'img/' + n + '.jpg';
-const srcset = (n) => (/^(gv|fr|wd|rm|drv|hs|qx)_/.test(n) || n === 'hs_visit') ? ' decoding="async"' : ' srcset="img/m/' + n + '.jpg 1280w, img/' + n + '.jpg 2400w" sizes="(max-width: 760px) 100vw, 100vw" decoding="async"';
+const srcset = (n, sizes = '100vw') => ' srcset="img/m/' + n + '.jpg 1280w, img/' + n + '.jpg 2000w" sizes="' + sizes + '" decoding="async"';
 const CTA_URL = 'https://wa.me/201015171066?text=' + encodeURIComponent('Hi Mostafa, I’d like to book a free 15-min call about my brand.');
 const CTA_LABEL = 'Book a free 15-min call';
 const wa = (msg) => 'https://wa.me/201015171066?text=' + encodeURIComponent(msg);
@@ -2520,7 +2520,7 @@ function wireWorkList() {
 }
 function cardHTML(c) {
   const alt = c.thumbs.find((t) => t !== c.thumbs[0]);
-  return '<a class="bpc" href="#' + c.id + '"><span class="bpc__media"><img src="' + src(c.thumbs[0]) + '"' + srcset(c.thumbs[0]) + ' alt="' + esc(c.name + ' identity') + '" loading="lazy">' +
+  return '<a class="bpc" href="#' + c.id + '"><span class="bpc__media"><img src="' + src(c.thumbs[0]) + '"' + srcset(c.thumbs[0], '(max-width: 760px) 100vw, 50vw') + ' alt="' + esc(c.name + ' identity') + '" loading="lazy">' +
     (alt ? '<img src="' + src(alt) + '" alt="" loading="lazy">' : '') + '<span class="bpc__tags">' + roleChips(c, 2).map((t) => '<i>' + esc(t) + '</i>').join('') + '</span></span>' +
     '<span class="bpc__cap"><b>' + esc(c.name) + '</b><em>' + esc(c.sector) + '</em></span></a>';
 }
