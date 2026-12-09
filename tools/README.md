@@ -11,3 +11,5 @@ copy of index.html with its own title, description, canonical, hreflang and Open
 
 Note: step 3 must load the un-prerendered source. The build reads index.html as the template,
 so always restore the clean source index.html before running it again.
+
+Keep googledae085b69bee1336.html in the repo root: it is the Google Search Console verification file.
