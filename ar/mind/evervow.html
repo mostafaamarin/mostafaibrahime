@@ -1203,6 +1203,7 @@ html[dir="rtl"] .bsv__no { margin-right: 0; margin-left: .5em; }
 }
 /* Tall images shown at natural size: never taller than the screen */
 .bm1.is-natural figure { display: flex; justify-content: center; background: none; }
+@media (max-width: 760px) { .bm2.is-stack { grid-template-columns: 1fr 1fr !important; } .bm2.is-stack figure.is-wide { grid-column: 1 / -1; order: -1; } }
 .st__out figure { display: flex; justify-content: center; }
 .st__out figure img { width: auto; max-width: 100%; height: auto; max-height: 88vh; border-radius: var(--radius); }
 .bm1.is-natural figure img { width: auto !important; max-width: 100%; height: auto !important; max-height: 92vh; border-radius: 14px; }
@@ -1369,6 +1370,10 @@ const CASES = [
     insight: 'A deep read of the global and local pharma market showed the product needed a visual seal of quality — worthy of a Saudi manufacturer exporting to the world, in line with Vision 2030.',
     idea: 'Remove, don’t add. Strategic debranding strips away the visual noise to reveal the company’s solid core.',
     concept: { title: "Remove, don’t add.", lead: "A company scaling into industry was carrying a logo that worked against it: glow and 3D effects, a meaningless tilt, five-plus greens and gradients, mismatched Arabic and English type, and an icon with no construction rules.", steps: [{ img: "qo_041", h: "The audit", p: "An eight-point audit made the case for change with evidence, not taste." }, { img: "qo_012", h: "180+ forms", p: "Forms of the letter Q studied to reach a mark that is unique, memorable and simple." }, { img: "qo_011", h: "Engineered", p: "Calculated anchor points, molecular precision inspired by carbon, golden-ratio proportions." }, { img: "qo_013", h: "The core", p: "The visual noise stripped away to reveal the company’s solid core." }], lab: "(Why debranding)", sub: "Strategic debranding, argued point by point.", pillars: [{ h: "Scale", p: "More touchpoints need a mark that can’t be misused." }, { h: "Trust", p: "Consistency reads as professionalism." }, { h: "Global", p: "A simple system travels across markets and languages." }, { h: "Digital", p: "Clear at any size." }, { h: "Cost", p: "No special inks or fragile details." }], close: "A visual seal of quality, worthy of a Saudi manufacturer exporting to the world." },
+    pre: [
+      { t: 'duo', imgs: ['qp_1', 'qp_3'], r: [1.778, 1.778], stack: true, alts: ['Sketching forms of the Q at the table, sheets of studies all around', 'Working through the Q sketches together'] },
+      { t: 'duo', imgs: ['qp_4', 'qp_2', 'qp_5'], r: [0.5625, 1.778, 0.5625], stack: true, alts: ['The Arabic and English wordmarks on the board with their golden-ratio construction', 'Measuring the wordmark construction on the board', 'Reviewing the wordmark on a tablet'] }
+    ],
     rows: [
       { t: 'full', img: 'qo_029', alt: 'The Q rebuilt from green dots' },
       { t: 'full', img: 'qo_028', alt: 'The new Qomel wordmark' },
@@ -1376,8 +1381,10 @@ const CASES = [
       { t: 'full', img: 'qa_06', alt: 'Green glass wayfinding signs for Research Labs and Reception' },
       { t: 'full', natural: true, img: 'qn_8', alt: 'A Qomel billboard on a building: Innovative medicines with solid professional expertise' },
       { t: 'full', natural: true, img: 'qn_9', alt: 'A Qomel poster in a park: Continuous pharmaceutical innovation journey' },
+      { t: 'clip', video: 'films/qomel_posters.mp4', poster: 'qp_v2', ratio: '768 / 480', alt: 'Three Qomel posters on a wall, the glass forms moving' },
       { t: 'full', natural: true, img: 'qn_10', alt: 'The Qomel website on a phone' },
       { t: 'full', natural: true, img: 'qn_11', alt: 'Qomel tape and shipping labels on a parcel' },
+      { t: 'clip', video: 'films/qomel_shelter.mp4', poster: 'qp_v1', ratio: '768 / 480', alt: 'Qomel posters in a bus shelter at night, the glass forms moving' },
       { t: 'full', natural: true, img: 'qn_12', alt: 'Stacked Qomel shipping boxes in green light' },
       { t: 'full', natural: true, img: 'qn_2', alt: 'The green Qomel folder with a torn-paper reveal of the wordmark' },
       { t: 'full', natural: true, img: 'qn_3', alt: 'Qomel books: Supplying Trusted Medicine' },
@@ -1616,7 +1623,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = (n) => 'img/' + n + '.jpg';
-const srcset = (n) => (/^(gv|fr|wd|rm|drv|hs|qx|tn|mj)_/.test(n) || n === 'hs_visit') ? ' decoding="async"' : ' srcset="img/m/' + n + '.jpg 1280w, img/' + n + '.jpg 2400w" sizes="(max-width: 760px) 100vw, 100vw" decoding="async"';
+const srcset = (n) => (/^(gv|fr|wd|rm|drv|hs|qx|tn|mj|qp)_/.test(n) || n === 'hs_visit') ? ' decoding="async"' : ' srcset="img/m/' + n + '.jpg 1280w, img/' + n + '.jpg 2400w" sizes="(max-width: 760px) 100vw, 100vw" decoding="async"';
 const CTA_URL = 'https://wa.me/201015171066?text=' + encodeURIComponent('Hi Mostafa, I’d like to book a free 15-min call about my brand.');
 const CTA_LABEL = 'Book a free 15-min call';
 const wa = (msg) => 'https://wa.me/201015171066?text=' + encodeURIComponent(msg);
@@ -2602,10 +2609,10 @@ function bMedia(c) {
   const F = (n, alt, cont) => '<figure' + (cont ? ' class="is-contain"' : '') + '>' + imgTag(n, alt || '') + '</figure>';
   const V = (v, poster, label) => '<figure><video muted loop playsinline preload="none" data-auto poster="' + src(poster) + '" src="' + esc(v) + '" aria-label="' + esc(label || '') + '"></video></figure>';
   let out = c.film ? '<div class="bm1"><figure><video controls preload="none" playsinline poster="' + src(c.filmPoster || c.hero) + '" src="' + esc(c.film) + '" aria-label="' + esc(c.name + ' brand film') + '"></video></figure></div>' : '';
-  out += c.rows.map((r) => {
+  const row = (r) => {
     if (r.t === 'full') return '<div class="bm1' + (r.natural ? ' is-natural' : '') + '">' + F(r.img, r.alt, r.contain) + '</div>';
     if (r.t === 'text') return r.img ? '<div class="bm1">' + F(r.img, r.alt, r.contain) + '</div>' : '';
-    if (r.t === 'duo') return '<div class="bm2" style="grid-template-columns:' + r.r.map((x) => x + 'fr').join(' ') + '">' + r.imgs.map((n, k) => '<figure style="aspect-ratio:' + r.r[k] + '">' + imgTag(n, r.alts[k] || '') + '</figure>').join('') + '</div>';
+    if (r.t === 'duo') return '<div class="bm2' + (r.stack ? ' is-stack' : '') + '" style="grid-template-columns:' + r.r.map((x) => x + 'fr').join(' ') + '">' + r.imgs.map((n, k) => '<figure' + (r.r[k] > 1 ? ' class="is-wide"' : '') + ' style="aspect-ratio:' + r.r[k] + '">' + imgTag(n, r.alts[k] || '') + '</figure>').join('') + '</div>';
     if (r.t === 'pair') return '<div class="bm2' + (r.portrait ? '' : ' is-land') + '">' + r.imgs.map((n, k) => F(n, (r.alts || [])[k], r.contain)).join('') + '</div>';
     if (r.t === 'trio') return '<div class="bm3' + (r.portrait ? '' : ' is-land') + '">' + r.imgs.map((n, k) => F(n, (r.alts || [])[k], r.contain)).join('') + '</div>';
     if (r.t === 'tall') return r.imgs.map((n, k) => '<div class="bm1 is-natural">' + F(n, (r.alts || [])[k], r.contain) + '</div>').join('');
@@ -2614,8 +2621,8 @@ function bMedia(c) {
     if (r.t === 'video' && r.loop) return '<div class="bm1">' + V(r.video, r.poster, r.h) + '</div>';
     if (r.t === 'video') return '<div class="bm1"><figure' + (r.ratio ? ' style="aspect-ratio:' + r.ratio + ';max-width:min(100%,460px);margin-inline:auto"' : '') + '><video controls preload="none" playsinline poster="' + src(r.poster) + '" src="' + esc(r.video) + '" aria-label="' + esc(r.h || c.name) + '"></video></figure></div>';
     return '';
-  }).join('');
-  return out;
+  };
+  return (c.pre || []).map(row).join('') + out + c.rows.map(row).join('');
 }
 function renderCaseB(c) {
   const i = CASES.indexOf(c);
