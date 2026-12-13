@@ -1130,7 +1130,7 @@ body.v3 { background: var(--paper); }
 /* Mind Behind: How I think as the services-style list, no picture */
 .bsv--think { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); padding: 30px 0 100px; }
 .bsv--think .bsv__list li a { font-size: clamp(30px, 4.2vw, 70px); }
-.bsv__no { font-size: .28em; font-weight: 500; letter-spacing: 0; vertical-align: super; margin-right: .5em; color: inherit; opacity: .7; }
+.bsv__no { font-size: max(.28em, 11px); font-weight: 500; letter-spacing: 0; vertical-align: super; margin-right: .5em; color: inherit; opacity: .7; }
 .bsv--think .bsv__ln { font-size: clamp(18px, 1.5vw, 23px); max-width: 52ch; }
 @media (max-width: 760px) { .bsv--think { grid-template-columns: 1fr; } .bsv--think .bsv__list li a { font-size: 28px; } }
 
@@ -1335,7 +1335,8 @@ html[dir="rtl"] .bmd__x { float: left; margin: -6px 12px 0 -16px; }
 @media (max-width: 760px) {
   .bcs__top { padding-top: 104px; }
   .bcs__meta4 { grid-template-columns: 1fr 1fr; row-gap: 18px; }
-  .v3 .bcs__hero { aspect-ratio: 4 / 5; }
+  .v3 .bcs__hero { aspect-ratio: auto; max-height: none; }
+  .v3 .bcs__hero img, .v3 .bcs__hero video { height: auto; }
   .bcs__ov { grid-template-columns: 1fr; padding-top: 90px; }
   .bcs__pn a { font-size: 24px; }
   .bmd { padding: 0; place-items: end stretch; }
