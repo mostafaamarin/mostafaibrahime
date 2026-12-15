@@ -32,10 +32,11 @@
 <meta name="twitter:title" content="TOTEM strategy — Mostafa Ibrahime">
 <meta name="twitter:description" content="How do you sell a suit to women who see the suit as a uniform? Don’t sell the suit. Sell the moment she wakes up from someone else’s dream.">
 <meta name="twitter:image" content="https://mostafaibrahime.com/img/mb_totem.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Hanken Grotesk, self-hosted (Google Fonts variable files): no third-party CSS blocking the first paint */
+@font-face { font-family: 'Hanken Grotesk'; src: url(fonts/hanken-grotesk-latin.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Hanken Grotesk'; src: url(fonts/hanken-grotesk-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 :root {
   /* One visual world: white page, black type, work supplies the colour; orange only as a signal. */
   --paper: #FFFFFF;
@@ -2185,7 +2186,7 @@ function reelHTML() {
   const c = byId[REEL.ids[0]];
   const v = matchMedia('(max-width: 760px)').matches ? REEL.srcM : REEL.src;
   return '<a class="reel" id="reel" href="#' + c.id + '" data-label="' + esc(c.name + ' · View case +') + '" aria-label="Showreel of selected work">' +
-    '<video muted loop playsinline preload="auto"' + (still ? '' : ' autoplay') + ' poster="' + REEL.poster + '" src="' + v + '"></video>' +
+    '<video muted loop playsinline preload="auto"' + (still ? '' : ' autoplay') + ' poster="' + REEL.poster + '" data-src="' + v + '"></video>' +
     '<span class="reel__cap"><span class="reel__name">' + esc(c.name) + ' <span>— ' + esc(c.short) + '</span></span><span class="reel__num">01 / ' + String(REEL.ids.length).padStart(2, '0') + '</span></span>' +
     '<span class="reel__bar">' + REEL.ids.map(() => '<i><b></b></i>').join('') + '</span></a>';
 }
@@ -2194,6 +2195,7 @@ function wireReel() {
   cancelAnimationFrame(reelRaf);
   const a = document.getElementById('reel'); if (!a) return;
   const v = a.querySelector('video'), name = a.querySelector('.reel__name'), num = a.querySelector('.reel__num'), bars = [...a.querySelectorAll('.reel__bar i')];
+  if (!v.getAttribute('src')) { v.src = matchMedia('(max-width: 760px)').matches ? REEL.srcM : REEL.src; if (!still) { const pl = v.play(); if (pl) pl.catch(() => {}); } }
   let cur = -1, hover = false;
   a.addEventListener('mouseenter', () => { hover = true; });
   a.addEventListener('mouseleave', () => { hover = false; });
@@ -2495,7 +2497,7 @@ const CARD_TAGS = {"coastra": [["Brand Strategy", "Creative Direction", "Naming"
 const caseTags = (c) => (CARD_TAGS[c.id] ? CARD_TAGS[c.id][0] : roleChips(c, 4));
 const tagRow = (c) => '<span class="bpc__row">' + caseTags(c).concat(CARD_TAGS[c.id] ? [CARD_TAGS[c.id][1]] : []).map((t, k, a) => '<i' + (k === a.length - 1 && CARD_TAGS[c.id] ? ' class="is-ind"' : '') + '>' + esc(t) + '</i>').join('') + '</span>';
 const chipsHTML = (arr) => '<span class="chips">' + arr.map((t) => '<i>' + esc(t) + '</i>').join('') + '</span>';
-const bChip = (n) => '<span class="bh__chip"><img src="' + src(n) + '" alt="" loading="eager"></span>';
+const bChip = (n) => '<span class="bh__chip"><img src="' + src('chip_' + n) + '" alt="" loading="eager" decoding="async"></span>';
 let homeScroll = null;
 const HOME_SVC = [
   { h: 'Brand strategy', k: [0, 1, 2], d: ['Positioning', 'Audience persona', 'Big Idea', 'Brand story'] },
@@ -2959,7 +2961,7 @@ function langUI() {
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('.bnav__lang').forEach((b) => { b.textContent = LANG === 'ar' ? 'EN' : 'ع'; b.setAttribute('aria-label', LANG === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'); });
   document.querySelectorAll('.bft__lang').forEach((b) => { b.textContent = LANG === 'ar' ? 'English' : 'العربية'; });
-  document.querySelectorAll('.js-lang').forEach((b) => { b.onclick = () => setLang(LANG === 'ar' ? 'en' : 'ar'); });
+  document.querySelectorAll('.js-lang').forEach((b) => { b.onclick = () => requestAnimationFrame(() => setTimeout(() => setLang(LANG === 'ar' ? 'en' : 'ar'), 0)); });
 }
 function setLang(l, fromNav) {
   LANG = l; try { localStorage.setItem('mi-lang', l); } catch (e) {}
@@ -2983,7 +2985,7 @@ function portraitRows(root) {
     imgs.forEach((im) => { if (!im.naturalWidth) im.addEventListener('load', check, { once: true }); }); check();
   });
 }
-/* ===== Visitor analytics: Google Analytics 4 + Microsoft Clarity (live domain only) ===== */
+/* ===== Visitor analytics: Google Analytics 4 + Microsoft Clarity + Vercel Web Analytics (live domain only) ===== */
 const GA_ID = '';       // Google Analytics Measurement ID, e.g. G-XXXXXXX
 const CLARITY_ID = 'zrkbc024yj';  // Microsoft Clarity project ID
 const TRACK = /(^|\.)mostafaibrahime\.com$/.test(location.hostname);
@@ -2999,6 +3001,11 @@ if (TRACK && GA_ID) {
 }
 if (TRACK && CLARITY_ID) {
   (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', CLARITY_ID);
+}
+/* Vercel Web Analytics: visitors, page views, referrers, countries, devices (tracks route changes itself) */
+if (TRACK) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const v = document.createElement('script'); v.defer = true; v.src = '/_vercel/insights/script.js'; document.head.appendChild(v);
 }
 let scrollMarks = new Set();
 function trackPage(h) {
@@ -3095,7 +3102,7 @@ if (PATHED) {
     if (h === null) return;
     e.preventDefault();
     if (routeUrl(h) !== location.pathname) history.pushState(null, '', routeUrl(h));
-    route();
+    requestAnimationFrame(() => setTimeout(route, 0));
   });
   window.addEventListener('popstate', () => { const l = pathInfo().l; if (l !== LANG) setLang(l, true); else route(); });
 }

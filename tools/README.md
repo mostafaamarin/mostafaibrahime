@@ -4,8 +4,11 @@ The site has real URLs (/driver, /ar/driver, /mind/coastra ...). Each URL is a p
 copy of index.html with its own title, description, canonical, hreflang and Open Graph tags.
 
 1. Edit the source page, then copy it in as index.html (the un-prerendered source).
-2. python3 tools/serve.py "$PWD" 8765 &
-3. node tools/prerender.js http://127.0.0.1:8765 /tmp/routes.json
+2. Serve a folder that holds ONLY the source index.html plus links to img/, films/, fonts/ and the favicons
+   (if you serve the repo itself, serve.py hands back the old built <route>.html files and the build copies stale content):
+   mkdir /tmp/srv && cp index.html /tmp/srv/ && for d in img films fonts favicon-16.png favicon-32.png favicon.ico apple-touch-icon.png; do ln -s "$PWD/$d" /tmp/srv/$d; done
+   python3 tools/serve.py /tmp/srv 8766 &
+3. node tools/prerender.js http://127.0.0.1:8766 /tmp/routes.json
 4. python3 tools/build.py "$PWD" /tmp/routes.json
    -> writes <route>.html, ar/<route>.html, sitemap.xml, robots.txt, vercel.json
 
@@ -13,3 +16,5 @@ Note: step 3 must load the un-prerendered source. The build reads index.html as 
 so always restore the clean source index.html before running it again.
 
 Keep googledae085b69bee1336.html in the repo root: it is the Google Search Console verification file.
+
+A <video data-src="..."> gets its film from the script (chosen for the screen size); build.py strips its src from the static copy.

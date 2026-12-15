@@ -21,7 +21,9 @@ def page(r):
     extra='<base href="/">\n<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ar" href="%s">\n<link rel="alternate" hreflang="x-default" href="%s">\n<meta property="og:locale" content="%s">\n'%(E_(r['en']),E_(r['ar']),E_(r['en']),r['ogl'])
     s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+extra,1) if '<meta charset="utf-8">' in s else s.replace('<head>','<head>\n'+extra,1)
     assert s.count('<main id="main"></main>')==1
-    s=s.replace('<main id="main"></main>','<main id="main">'+r['main']+'</main>')
+    # A <video data-src> gets its film from the script (chosen for the screen size), so the static copy carries no src
+    main=re.sub(r'<video\b[^>]*\bdata-src="[^"]*"[^>]*>', lambda m: re.sub(r'\ssrc="[^"]*"', '', m.group(0)), r['main'])
+    s=s.replace('<main id="main"></main>','<main id="main">'+main+'</main>')
     return s
 urls=[]
 for r in data:
