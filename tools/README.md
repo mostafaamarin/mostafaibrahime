@@ -18,3 +18,17 @@ so always restore the clean source index.html before running it again.
 Keep googledae085b69bee1336.html in the repo root: it is the Google Search Console verification file.
 
 A <video data-src="..."> gets its film from the script (chosen for the screen size); build.py strips its src from the static copy.
+
+## Search and AI files (written by build.py on every build)
+- robots.txt: search engines and AI search bots (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) allowed; AI training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended) disallowed. Edit ROBOTS in build.py, not the file.
+- llms.txt: a plain map of the site for AI assistants, generated from the page titles and descriptions.
+- Every page gets a second JSON-LD block (page type, breadcrumb, and a CreativeWork for each project and strategy).
+
+## Journal (articles)
+- Sources in journal-src/ (not deployed): articles.json plus <slug>.en.html and <slug>.ar.html. Each body must open with <div class="answer"> (the direct answer), and each article lists its sources in articles.json.
+- build.py calls tools/journal.py, which writes journal.html, ar/journal.html, journal/<slug>.html and ar/journal/<slug>.html, and adds them to sitemap.xml and llms.txt.
+- When you edit an article, change "modified" in articles.json.
+
+## IndexNow
+- The key file is the <32 hex>.txt in the repo root; keep it there.
+- After a deploy is live: python3 tools/indexnow.py (whole sitemap) or python3 tools/indexnow.py URL ... (only the changed pages).

@@ -1,0 +1,45 @@
+# Mostafa Ibrahime
+
+> Mostafa Ibrahime (مصطفى إبراهيم) is a brand strategist and brand designer working with businesses across the GCC and beyond. He defines what a brand stands for (positioning, Big Idea, naming, brand story) and builds the visual identity to match (logo, colour, typography, guidelines). The site is in English and Arabic; every English page has an Arabic twin under /ar/.
+
+Contact page: https://mostafaibrahime.com/contact · LinkedIn: https://www.linkedin.com/in/mostafa-ibrahime · Behance: https://www.behance.net/mostafaibrahim30
+
+## Main pages
+- [Mostafa Ibrahime](https://mostafaibrahime.com/): Positioning, one strong Big Idea and complete visual identity systems, from research to rollout.
+- [Projects](https://mostafaibrahime.com/projects): Selected brand strategy, naming and visual identity projects across the GCC and beyond.
+- [Contact](https://mostafaibrahime.com/contact): Tell me about your brand. Book a free call or send a message, and I will get back to you.
+- [Mind Behind](https://mostafaibrahime.com/mind): The thinking before the design: the brief, the market, the audience and the decision behind each brand, step by step.
+- [Services](https://mostafaibrahime.com/services/all): Brand strategy, positioning, Big Idea, naming, visual identity, brand guidelines, consultation and workshops.
+
+## Project case studies
+- [COASTRA](https://mostafaibrahime.com/coastra): A premium Australian lifestyle brand — apparel, fragrance and objects — built to welcome everyone the land embraces.
+- [FRONTAL](https://mostafaibrahime.com/frontal): A visual solutions company for buildings under construction and heritage restoration sites, turning temporary facades and hoardings into brand presence.
+- [Haseen](https://mostafaibrahime.com/haseen): The International Fatwa Reference: a global platform under Egypt’s Dar Al-Ifta that brings sharia knowledge and fatwa expertise together, online and with AI.
+- [Streak](https://mostafaibrahime.com/streak): A Saudi interior fit-out and events company that turns spaces and moments into lasting impressions.
+- [Real Madrid Kuwait](https://mostafaibrahime.com/real-madrid-kuwait): The Real Madrid Football Academy Program in Kuwait: an identity built to match the legacy of the Royal Club.
+- [Driver](https://mostafaibrahime.com/driver): A ride-hailing app for the GCC that prices every ride by time, not distance, rebranded around one idea: respect for time.
+- [Qomel](https://mostafaibrahime.com/qomel): A Saudi pharmaceutical and medical-devices company with SAR 350M+ in capital, moving into its own factory and global export.
+- [Turn](https://mostafaibrahime.com/turn): An American logistics company moving goods by land, sea and air, bringing advanced technology into transport and shipping.
+- [Al Qusoor Al Hamra](https://mostafaibrahime.com/al-qusoor-al-hamra): A Riyadh real-estate developer selling luxury homes to investors and families.
+- [Istidama](https://mostafaibrahime.com/istidama): A Kuwaiti real-estate marketing platform for residential units and land plots.
+- [Tegrensee](https://mostafaibrahime.com/tegrensee): A Saudi café group expanding into new branches, packaging and products.
+- [GROVE](https://mostafaibrahime.com/grove): A cookware brand that designs and manufactures cooking supplies with new, strong and lightweight materials, built to enter the global market.
+- [Miraj](https://mostafaibrahime.com/miraj): A real estate developer in Qatar selling high-end residences in a modern way, while keeping Qatari heritage.
+- [Stage](https://mostafaibrahime.com/stage): A Saudi coffee and dessert brand, repositioned around one idea: not every place becomes part of you.
+
+## Brand strategy write-ups (Mind Behind)
+- [COASTRA strategy](https://mostafaibrahime.com/mind/coastra): How do you build a luxury brand for a country whose people do not share one origin? Root it in the one thing every Australian shares: the land itself.
+- [EVERVOW strategy](https://mostafaibrahime.com/mind/evervow): Can one fashion name carry a vision, a craft and a personal cause at the same time? Yes, if every syllable is a promise: EVER for what lasts, VOW for what is meant.
+- [TOTEM strategy](https://mostafaibrahime.com/mind/totem): How do you sell a suit to women who see the suit as a uniform? Don’t sell the suit. Sell the moment she wakes up from someone else’s dream.
+- [LANT strategy](https://mostafaibrahime.com/mind/lant): How does a handmade wooden piece earn a premium in a market that buys wood for its function? Treat the wood as alive: a piece that matures with its owner and is meant to be inherited.
+- [Mawlo strategy](https://mostafaibrahime.com/mind/mawlo): How do you turn a medical routine into something people want to show off? Leave the clinic behind: the new cool brand in the category, built for Gen-Z first.
+- [Tegrensee strategy](https://mostafaibrahime.com/mind/tegrensee): When does a logo become the biggest obstacle to a business’s growth? When it holds the story but can’t carry the expansion. So: modernise everything, and keep the story.
+- [ÉLU strategy](https://mostafaibrahime.com/mind/elu): How does a chocolate brand stand out when every luxury competitor already looks the same? Stop competing on the box. Put the luxury where only the discerning will notice it.
+- [Stage strategy](https://mostafaibrahime.com/mind/stage): What makes a place more than a place? Not every place… becomes part of you.
+
+## Articles
+- [Brand strategy vs visual identity: what’s the difference, and which comes first?](https://mostafaibrahime.com/journal/brand-strategy-vs-visual-identity): Brand strategy decides what your brand says, to whom and why people believe it; visual identity makes that decision visible. A practical guide with real project examples.
+
+## Optional
+- [Arabic home page](https://mostafaibrahime.com/ar): the full site in Arabic.
+- [Sitemap](https://mostafaibrahime.com/sitemap.xml): every page with its language versions.

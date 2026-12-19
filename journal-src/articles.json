@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "brand-strategy-vs-visual-identity",
+    "published": "2026-12-19",
+    "modified": "2026-12-19",
+    "image": "img/og.jpg",
+    "en": {
+      "title": "Brand strategy vs visual identity: what’s the difference, and which comes first?",
+      "short": "Brand strategy vs visual identity",
+      "description": "Brand strategy decides what your brand says, to whom and why people believe it; visual identity makes that decision visible. A practical guide with real project examples.",
+      "minutes": 7,
+      "sources": [
+        ["Marty Neumeier, The Brand Gap, revised edition (New Riders, 2005)", "https://www.oreilly.com/library/view/-/0321348109/"],
+        ["Jenni Romaniuk on distinctive assets, interview with Contagious", "https://contagious.com/io/article/jenni-romaniuk-on-distinctive-assets"],
+        ["Jenni Romaniuk, Building Distinctive Brand Assets (Oxford University Press, 2018)", "https://www.oup.com.au/books/higher-education/business-marketing/9780190311506"],
+        ["COASTRA brand strategy, Mostafa Ibrahime", "https://mostafaibrahime.com/mind/coastra"],
+        ["Driver rebrand case study, Mostafa Ibrahime", "https://mostafaibrahime.com/driver"],
+        ["IPA, “The next chapter for The Long and The Short of It” (Les Binet and Peter Field)", "https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/"]
+      ]
+    },
+    "ar": {
+      "title": "ما الفرق بين استراتيجية العلامة والهوية البصرية؟ ولماذا تبدأ بالاستراتيجية",
+      "short": "استراتيجية العلامة والهوية البصرية",
+      "description": "استراتيجية العلامة تحدد ماذا تقول علامتك ولمن ولماذا يصدقك الناس، والهوية البصرية تجعل هذا القرار مرئيًا. شرح عملي للفرق مع أمثلة من مشاريع حقيقية.",
+      "minutes": 7,
+      "sources": [
+        ["Marty Neumeier, The Brand Gap، الطبعة المنقحة (New Riders، 2005)", "https://www.oreilly.com/library/view/-/0321348109/"],
+        ["مقابلة جيني رومانيوك عن الأصول المميزة، Contagious", "https://contagious.com/io/article/jenni-romaniuk-on-distinctive-assets"],
+        ["Jenni Romaniuk, Building Distinctive Brand Assets (Oxford University Press، 2018)", "https://www.oup.com.au/books/higher-education/business-marketing/9780190311506"],
+        ["استراتيجية COASTRA، مصطفى إبراهيم", "https://mostafaibrahime.com/ar/mind/coastra"],
+        ["دراسة حالة Driver، مصطفى إبراهيم", "https://mostafaibrahime.com/ar/driver"],
+        ["IPA: الفصل التالي لدراسة The Long and The Short of It (لِس بينيت وبيتر فيلد)", "https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/"]
+      ]
+    }
+  }
+]
