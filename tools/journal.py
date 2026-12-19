@@ -11,6 +11,8 @@ import html, json, os, re, sys
 
 SITE = 'https://mostafaibrahime.com'
 E = lambda v: html.escape(v, quote=True)
+# In Tajarib the middle dot looks like the Arabic zero (٠), so Arabic uses a comma between meta items
+SEP = {'en': ' · ', 'ar': '، '}
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 MONTHS = {'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
           'ar': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']}
@@ -153,15 +155,15 @@ def article_page(root, a, lang, person):
         breadcrumb_ld([(t['crumbs_home'], home), (t['journal'], url(lang, '/journal')), (L['short'], can)])]}
     date_line = fmt_date(a['published'], lang)
     if a['modified'] != a['published']:
-        date_line += ' · %s %s' % (t['updated'], fmt_date(a['modified'], lang))
+        date_line += SEP[lang] + '%s %s' % (t['updated'], fmt_date(a['modified'], lang))
     mins = str(L['minutes']).translate(AR_DIGITS) if lang == 'ar' else str(L['minutes'])
     src_items = ''.join('<li id="src-%d"><a href="%s" rel="noopener">%s</a></li>' % (i + 1, E(u), E(n)) for i, (n, u) in enumerate(L['sources']))
     p = '/ar' if lang == 'ar' else ''
     out = head(lang, L['title'] + (' — مصطفى إبراهيم' if lang == 'ar' else ' — Mostafa Ibrahime'), L['description'], can, en_u, ar_u, 'article', a['image'], ld)
     out += '<body>\n' + topbar(lang, ar_u if lang == 'en' else en_u)
     out += '<main class="wrap">\n<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">%s</a> / <a href="%s/journal">%s</a></nav>\n' % (t['home'], t['crumbs_home'], p, t['journal'])
-    out += '<article>\n<h1>%s</h1>\n<p class="meta">%s <a href="%s" rel="author">%s</a> · <time datetime="%s">%s</time> · %s %s</p>\n' % (
-        E(L['title']), t['by'], t['home'], t['name'], a['published'], date_line, mins, t['read'])
+    out += '<article>\n<h1>%s</h1>\n<p class="meta">%s <a href="%s" rel="author">%s</a>%s<time datetime="%s">%s</time>%s%s %s</p>\n' % (
+        E(L['title']), t['by'], t['home'], t['name'], SEP[lang], a['published'], date_line, SEP[lang], mins, t['read'])
     out += body + '\n<section class="sources"><h2>%s</h2><ol>%s</ol></section>\n</article>\n' % (t['sources'], src_items)
     out += '<aside class="author"><img src="/img/m/portrait.jpg" alt="%s" width="72" height="72" loading="lazy"><div><h2>%s</h2><p><b>%s</b> — %s</p></div></aside>\n' % (
         E(t['name']), t['about_h'], t['name'], t['bio'])
@@ -187,8 +189,8 @@ def index_page(root, arts, lang, person):
     out += '<main class="wrap">\n<h1 style="margin-top:48px">%s</h1>\n<p class="meta">%s</p>\n<ul class="list">' % (t['j_h'], t['j_p'])
     p = '/ar' if lang == 'ar' else ''
     for a in items:
-        out += '<li><a href="%s/journal/%s"><h2>%s</h2><p>%s · <time datetime="%s">%s</time></p></a></li>' % (
-            p, a['slug'], E(a[lang]['title']), E(a[lang]['description']), a['published'], fmt_date(a['published'], lang))
+        out += '<li><a href="%s/journal/%s"><h2>%s</h2><p>%s%s<time datetime="%s">%s</time></p></a></li>' % (
+            p, a['slug'], E(a[lang]['title']), E(a[lang]['description']), SEP[lang], a['published'], fmt_date(a['published'], lang))
     out += '</ul>\n</main>\n' + footer(lang)
     open(os.path.join(root, ('ar/' if lang == 'ar' else '') + 'journal.html'), 'w', encoding='utf8').write(out)
     return dict(can=can, en=url('en', '/journal'), ar=url('ar', '/journal'), title=t['j_title'], desc=t['j_desc'], lang=lang,
@@ -199,7 +201,9 @@ def build(root):
     mf = os.path.join(root, 'journal-src', 'articles.json')
     if not os.path.exists(mf):
         return []
-    arts = json.load(open(mf, encoding='utf8'))
+    arts = [a for a in json.load(open(mf, encoding='utf8')) if a.get('live', True)]
+    if not arts:
+        return []
     person = person_node(root)
     pages = []
     for lang in ('en', 'ar'):

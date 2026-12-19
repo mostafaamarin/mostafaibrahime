@@ -37,9 +37,6 @@ Contact page: https://mostafaibrahime.com/contact · LinkedIn: https://www.linke
 - [ÉLU strategy](https://mostafaibrahime.com/mind/elu): How does a chocolate brand stand out when every luxury competitor already looks the same? Stop competing on the box. Put the luxury where only the discerning will notice it.
 - [Stage strategy](https://mostafaibrahime.com/mind/stage): What makes a place more than a place? Not every place… becomes part of you.
 
-## Articles
-- [Brand strategy vs visual identity: what’s the difference, and which comes first?](https://mostafaibrahime.com/journal/brand-strategy-vs-visual-identity): Brand strategy decides what your brand says, to whom and why people believe it; visual identity makes that decision visible. A practical guide with real project examples.
-
 ## Optional
 - [Arabic home page](https://mostafaibrahime.com/ar): the full site in Arabic.
 - [Sitemap](https://mostafaibrahime.com/sitemap.xml): every page with its language versions.
