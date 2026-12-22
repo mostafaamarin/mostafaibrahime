@@ -4,11 +4,12 @@ src=open(os.path.join(root,'index.html')).read()
 E_=lambda v: html.escape(v, quote=True)
 SITE='https://mostafaibrahime.com'
 PID=SITE+'/#mostafa'; WID=SITE+'/#site'
-SECTIONS={'projects':('Projects','المشاريع'),'contact':('Contact','تواصل'),'mind':('Mind Behind','العقل وراء العمل'),'services/all':('Services','الخدمات')}
+SECTIONS={'projects':('Projects','المشاريع'),'contact':('Contact','تواصل'),'mind':('Mind Behind','العقل وراء العمل'),'services/all':('Services','الخدمات'),'files':('Files','الملفات')}
 def kind(h):
     if h in ('','about','services'): return 'home'
     if h in SECTIONS: return 'section'
     if h.startswith('mind/'): return 'strategy'
+    if h.startswith('files/'): return 'file'
     return 'case'
 def page_ld(r):
     """Per-page schema.org graph: the page, its breadcrumb and, for projects and strategies, the work itself."""
@@ -17,18 +18,24 @@ def page_ld(r):
     crumbs=[('الرئيسية' if ar else 'Home',home)]
     if k=='case': crumbs.append((SECTIONS['projects'][ar],SITE+('/ar' if ar else '')+'/projects'))
     if k=='strategy': crumbs.append((SECTIONS['mind'][ar],SITE+('/ar' if ar else '')+'/mind'))
+    if k=='file': crumbs.append((SECTIONS['files'][ar],SITE+('/ar' if ar else '')+'/files'))
     if k!='home': crumbs.append((SECTIONS[h][ar] if k=='section' else name,can))
-    ptype='ProfilePage' if k=='home' else ('ContactPage' if h=='contact' else ('CollectionPage' if h in ('projects','mind') else 'WebPage'))
+    ptype='ProfilePage' if k=='home' else ('ContactPage' if h=='contact' else ('CollectionPage' if h in ('projects','mind','files') else 'WebPage'))
     page={'@type':ptype,'@id':can+'#webpage','url':can,'name':r['title'],'description':r['desc'],'inLanguage':r['l'],
           'isPartOf':{'@id':WID},'primaryImageOfPage':{'@type':'ImageObject','url':r['ogi']},'breadcrumb':{'@id':can+'#breadcrumb'}}
     if k=='home': page['mainEntity']={'@id':PID}
-    elif k in ('case','strategy'): page['mainEntity']={'@id':can+'#work'}
+    elif k in ('case','strategy','file'): page['mainEntity']={'@id':can+'#work'}
     else: page['author']={'@id':PID}
     graph=[page,{'@type':'BreadcrumbList','@id':can+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':u} for i,(n,u) in enumerate(crumbs)]}]
     if k in ('case','strategy'):
         wname=name if k=='case' else (name.replace(' strategy','').replace('استراتيجية ','')+(' — استراتيجية العلامة' if ar else ' — brand strategy'))
         graph.append({'@type':'CreativeWork','@id':can+'#work','name':wname,'description':r['desc'],'url':can,'image':r['ogi'],'inLanguage':r['l'],
                       'genre':('استراتيجية علامة' if ar else 'Brand strategy') if k=='strategy' else ('هوية بصرية' if ar else 'Brand identity'),
+                      'creator':{'@id':PID},'mainEntityOfPage':{'@id':can+'#webpage'}})
+    if k=='file':
+        pdf=re.search(r'href="(downloads/[^"]+\.pdf)"',r['main']).group(1)
+        graph.append({'@type':'DigitalDocument','@id':can+'#work','name':name,'description':r['desc'],'url':can,'image':r['ogi'],'inLanguage':'ar','isAccessibleForFree':True,
+                      'encoding':{'@type':'MediaObject','contentUrl':SITE+'/'+pdf,'encodingFormat':'application/pdf'},
                       'creator':{'@id':PID},'mainEntityOfPage':{'@id':can+'#webpage'}})
     return {'@context':'https://schema.org','@graph':graph}
 def page(r):
@@ -112,6 +119,7 @@ LL=['# Mostafa Ibrahime','',
  '## Main pages']+[llm_line(r) for r in en if kind(r['h']) in ('home','section')]
 LL+=['','## Project case studies']+[llm_line(r) for r in en if kind(r['h'])=='case']
 LL+=['','## Brand strategy write-ups (Mind Behind)']+[llm_line(r) for r in en if kind(r['h'])=='strategy']
+LL+=['','## Free files for designers']+[llm_line(r) for r in en if kind(r['h'])=='file']
 ja=[j for j in jpages if j['lang']=='en' and '/journal/' in j['can']]
 if ja: LL+=['','## Articles']+['- [%s](%s): %s'%(j['title'],j['can'],j['desc']) for j in ja]
 LL+=['','## Optional','- [Arabic home page](https://mostafaibrahime.com/ar): the full site in Arabic.','- [Sitemap](https://mostafaibrahime.com/sitemap.xml): every page with its language versions.']

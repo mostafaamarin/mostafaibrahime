@@ -6,7 +6,7 @@ const fs = require('fs');
   const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(base + '/'); await p.waitForTimeout(800);
-  const routes = await p.evaluate(() => ['', 'projects', 'contact', 'mind', 'services/all', ...Object.keys(byId), ...STRATEGIES.map(s => 'mind/' + s.id)]);
+  const routes = await p.evaluate(() => ['', 'projects', 'contact', 'mind', 'services/all', 'files', ...FILES.map(f => 'files/' + f.id), ...Object.keys(byId), ...STRATEGIES.map(s => 'mind/' + s.id)]);
   const res = [];
   for (const l of ['en', 'ar']) for (const h of routes) {
     const url = '/' + (l === 'ar' ? 'ar' + (h ? '/' : '') : '') + h;

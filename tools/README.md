@@ -32,3 +32,8 @@ A <video data-src="..."> gets its film from the script (chosen for the screen si
 ## IndexNow
 - The key file is the <32 hex>.txt in the repo root; keep it there.
 - After a deploy is live: python3 tools/indexnow.py (whole sitemap) or python3 tools/indexnow.py URL ... (only the changed pages).
+
+## Files (free downloads)
+- Data: `FILES` in index.html. Each entry has an id (-> /files/<id>), a PDF in downloads/, a cover and three page images in img/ (plus img/m/ copies) and a 1200x630 share image `file_<id>_og.jpg`.
+- Every English string needs an `AR` entry, including "<Name> file" (the page title).
+- Clarity events: file_download, file_read and file_<id>.
